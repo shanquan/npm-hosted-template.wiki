@@ -25,7 +25,7 @@
 
 ### 异常问题处理
 - [Android 11 eth0 Mac地址](Android11网口MAC地址获取)
-- [Application Error: ERR_FILE_NOT_FOUND file:///android_assets/www](Android Application Error: ERR_FILE_NOT_FOUND报错处理)
+- [Application Error:ERR_FILE_NOT_FOUND](Android Application Error报错处理)
 
 
 ### [其他](指南/其他)
