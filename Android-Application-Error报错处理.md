@@ -1,0 +1,1 @@
+移动端协议`file:///`仅支持SPA模式开发，假如执行类似`this.$router.go(0)`或`window.location.href=...`会报`Application Error`的错误
