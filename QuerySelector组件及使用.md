@@ -19,7 +19,7 @@
           :value="item.value">
         </el-option>
       </el-select>
-      <el-select v-if="modelType=='page'" v-model="form.modelValue" filterable multiple allow-create clearable remote :remote-method="remoteMethod" @change="onChange">
+      <el-select v-if="modelType=='page'" v-model="form.modelValue" filterable reserve-keyword multiple allow-create clearable remote :remote-method="remoteMethod" @change="onChange">
         <el-option
           v-for="item in pageOptions"
           :key="item.$index"
