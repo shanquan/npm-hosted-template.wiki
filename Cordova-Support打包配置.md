@@ -10,6 +10,8 @@ get android project: <br>
 - Set `publicPath` to `/android_asset/www` (for vue^2.6.11 and multiple webpackChunkName)
 - Set `outputDir` to `www`, or the www path of cordova project `ionic-v1base-android`
 
+PS：*cordova-android 7.1.1, use `http://` and better to use `./`*
+
 2. In file `router.js` add config for `/index.html`
 ```js
 {
