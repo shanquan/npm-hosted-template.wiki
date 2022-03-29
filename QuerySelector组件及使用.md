@@ -215,6 +215,8 @@ export default {
         this.queryItems = qItems;
       }else{
         qItems.push(el)
+        if(qItems.length==queryItems.length)
+        this.queryItems = qItems;
       }
     })
   },
