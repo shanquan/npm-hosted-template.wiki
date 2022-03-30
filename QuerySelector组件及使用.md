@@ -77,15 +77,15 @@ export default {
       this.onChange();
     },
     remoteMethod(qs){
-      let model = this.data.find(el=>el.value==this.form.model).api
+      let model = this.data.find(el=>el.value==this.form.model)
       if (qs !== '') {
-        this.$http.getPage(model, {
-          value: qs
-        },1,30).then(res=>{
+        let param = {}
+        param[model.property.value] = qs
+        this.$http.getPage(model.api, param ,1,30).then(res=>{
           this.pageOptions = res.DATA.page.map(el=>{
             return {
-              value: el.code,
-              label: el.name
+              value: el[model.property.value],
+              label: el[model.property.label]
             }
           })
         })
@@ -180,11 +180,13 @@ import QuerySelector from '@/components/QuerySelector.vue';
 const queryItems = [{
   "value":"supplier",
   "type": "page",
-  "api": "bydBdSupplier"
+  "api": "bydBdSupplier",
+  "property": {"label":"name","value":"code"}
 },{
   "value":"manufacturer",
   "type": "list",
-  "api": "bydBdManufacturer"
+  "api": "bydBdManufacturer",
+  "property": {"label":"name","value":"code"}
 },{
   "value":"description",
   "type": "textarea"
@@ -206,8 +208,8 @@ export default {
       if(el.type=='list'&&el.api){
         el.source = (await this.$http.getList(el.api)).DATA.map(it=>{
           return {
-            "value": it.supplierCode,
-            "label": it.supplierName
+            "value": it[el.property.value],
+            "label": it[el.property.label]
           }
         });
         qItems.push(el)
