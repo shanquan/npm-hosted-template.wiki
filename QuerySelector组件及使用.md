@@ -332,7 +332,7 @@ data(){
 ```
 
 `data`查询框内容配置格式说明：示例参见`Supplier.vue`源码中的`queryItems`
-```json
+```js
 const queryItems = [{
   "value":"supplier",
   "type": "page",
