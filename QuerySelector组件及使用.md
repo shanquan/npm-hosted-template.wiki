@@ -6,24 +6,24 @@
 <template>
   <el-row type="flex">
     <div class="el-input-group__prepend" style="width: 80px">
-      <el-select v-model="form.model" @change="form.modelValue=''">
+      <el-select v-model="form.model" @change="modelOnChange">
         <el-option v-for="item in data" :key="item.$index" :label="item.label?$t(item.label):$t(item.value)" :value="item.value"></el-option>
       </el-select>
     </div>
     <el-col>
-      <el-select v-if="modelType=='list'" v-model="form.modelValue" filterable multiple allow-create clearable @change="onChange">
+      <el-select v-if="modelType=='list'" v-model="form.modelValue" filterable multiple allow-create collapse-tags clearable @change="onChange">
         <el-option
           v-for="item in listOptions"
           :key="item.$index"
-          :label="item.label?$t(item.label):$t(item.value)"
+          :label="item.label?$t(item.label):item.value"
           :value="item.value">
         </el-option>
       </el-select>
-      <el-select v-if="modelType=='page'" v-model="form.modelValue" filterable reserve-keyword multiple allow-create clearable remote :remote-method="remoteMethod" @change="onChange">
+      <el-select v-if="modelType=='page'" v-model="form.modelValue" filterable multiple allow-create collapse-tags clearable reserve-keyword remote :remote-method="remoteMethod" @change="onChange">
         <el-option
           v-for="item in pageOptions"
           :key="item.$index"
-          :label="item.label?$t(item.label):$t(item.value)"
+          :label="item.label?$t(item.label):item.value"
           :value="item.value">
         </el-option>
       </el-select>
@@ -67,6 +67,10 @@ export default {
     }
   },
   methods:{
+    modelOnChange(){
+      this.form.modelValue='';
+      this.pageOptions=[]
+    },
     onChange(){
       let data = {index: this.index}
       data[this.form.model] = this.form.modelValue&&this.modelType=='number'?Number(this.form.modelValue):this.form.modelValue;
@@ -82,12 +86,14 @@ export default {
         let param = {}
         param[model.property.value] = qs
         this.$http.getPage(model.api, param ,1,30).then(res=>{
-          this.pageOptions = res.DATA.page.map(el=>{
-            return {
-              value: el[model.property.value],
-              label: el[model.property.label]
+          this.pageOptions = this.$root.distinct(res.DATA.page.map(el=>{
+            let it = {
+              value: el[model.property.value]
             }
-          })
+            if(model.property.label)
+            it.label = el[model.property.label]
+            return it
+          }),'value')
         })
       } else {
         this.pageOptions = [];
@@ -191,6 +197,11 @@ const queryItems = [{
   "value":"description",
   "type": "textarea"
 },{
+    value: "location",
+    type: "page",
+    api: "bydBdSupplier",
+    property: { value: "location" }
+},{
   "value":"boxQty",
   "type": "number"
 },{
@@ -206,12 +217,14 @@ export default {
     let qItems = [];
     queryItems.forEach(async (el)=>{
       if(el.type=='list'&&el.api){
-        el.source = (await this.$http.getList(el.api)).DATA.map(it=>{
-          return {
-            "value": it[el.property.value],
-            "label": it[el.property.label]
-          }
+        el.source = (await this.$http.getList(el.api)).DATA.map((it) => {
+          let item = {
+            value: it[el.property.value]
+          };
+          if (el.property.label) item.label = it[el.property.label];
+          return item;
         });
+        el.source = this.$root.distinct(el.source,'value')
         qItems.push(el)
         if(qItems.length==queryItems.length)
         this.queryItems = qItems;
@@ -304,7 +317,7 @@ export default {
 ## 使用说明
 此组件有一些适用条件：
 1. 固定列表数据必须先获取数据赋值`source`后再传入`data`;
-2. 所有查询列表接口的格式需一致，返回数据格式：`{"value":"","label":""}`，请求方法和参数也需要一致（`api`字段只支持配置路径）;
+2. 接口查询列表的字段可通过`property`配置传入`selector`（`api`字段只支持配置路径）;
 3. 因为不同`QuerySelector`组件相互独立，不支持组合关联下拉列表；
 
 组件重复数量配置
@@ -323,14 +336,21 @@ data(){
 const queryItems = [{
   "value":"supplier",
   "type": "page",
-  "api": "bydBdSupplier"
+  "api": "bydBdSupplier",
+  "property": {"label":"name","value":"code"}
 },{
   "value":"manufacturer",
   "type": "list",
-  "api": "bydBdManufacturer"
+  "api": "bydBdManufacturer",
+  "property": {"label":"name","value":"code"}
 },{
   "value":"description",
   "type": "textarea"
+},{
+    value: "location",
+    type: "page",
+    api: "bydBdSupplier",
+    property: { value: "location" }
 },{
   "value":"boxQty",
   "type": "number"
@@ -344,5 +364,5 @@ const queryItems = [{
 2. `type` 枚举值：`page`,`list`,`text`,`number`,`textarea`
      `page`类型对应getPage接口查询的下拉列表，`list`类型对应getList接口查询或固定的下拉列表
      text,number,textarea表示用户自定义输入
-3. `source`对应`type`=`list`类型的下拉列表，统一格式为：`[{"value":"","label":""}]`,`label`可选～
+3. `source`对应`type`=`list`类型的下拉列表,`property`对应下拉列表中显示值和选择值，`label`可选～
 4. `api`对应getPage或getList接口中的路径
