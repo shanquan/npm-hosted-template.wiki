@@ -1,4 +1,5 @@
 按钮1代码：
+```java
             byte[] wlan0 = null;
             byte[] eth0 = null;
             byte[] eth1 = null;
@@ -15,16 +16,18 @@
             } catch (Exception e) {
                 e.printStackTrace();
             }
-
+```
 按钮2代码：
+```java
             WifiManager wm = (WifiManager) this.getApplicationContext().getSystemService(this.WIFI_SERVICE);
             WifiInfo wi = wm.getConnectionInfo();
             if (wi == null || wi.getMacAddress() == null) {
                 return;
             }
             return wi.getMacAddress().trim();
-
+```
 按钮3代码：
+```java
             String strMacAddr = null;
             try {
                 //获得IpD地址
@@ -43,8 +46,9 @@
                 tvMsg.setText(e.toString());
             }
             return strMacAddr;
-
+```
 按钮4代码：
+```java
         String str = "";
         String macSerial = "";
         try {
@@ -76,5 +80,5 @@
         reader.close();
         return text;
     }
-
+```
 apk下载地址为http://10.6.78.237:808/MAC%E6%B5%8B%E8%AF%95%E5%B7%A5%E5%85%B7.apk
