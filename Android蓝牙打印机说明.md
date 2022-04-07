@@ -19,3 +19,11 @@
 
 [vmi wms](http://10.12.5.188:10023/appdev/ionic-v1base-android/tree/vmi-wms)项目使用SNBC，此型号不推荐；
 
+## 开发要求
+1. 优先已适配过的打印机型号
+2. 是否支持传输标签图片打印
+3. 是否支持脚本文本设计标签并打印
+4. 是否支持Android系统打印机免驱直连（Mopria Print Service）
+
+## TODO
+- [ ] CPCL打印机支持图片打印，修改之前的打印方案为图片打印方案
