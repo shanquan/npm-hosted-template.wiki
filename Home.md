@@ -16,6 +16,7 @@
 - [浏览器关闭清空token](指南/浏览器关闭清空token)
 - [vue.config.js配置说明（分模块分项目打包）](指南/vue.config.js配置说明)
 - [用户模块新增对象管理功能注意事项](指南/用户模块新增对象管理功能注意事项)
+- [图表数据标准格式](http://10.12.6.67:808/chartData/)
 
 #### 移动端
 - [Cordova Support打包配置](Cordova Support打包配置)
