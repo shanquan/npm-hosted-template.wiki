@@ -17,11 +17,13 @@
 - [vue.config.js配置说明（分模块分项目打包）](指南/vue.config.js配置说明)
 - [用户模块新增对象管理功能注意事项](指南/用户模块新增对象管理功能注意事项)
 - [图表数据标准格式](http://10.12.6.67:808/chartData/)
+- [组件样式开发规范](指南/组件样式开发规范)
 
 #### 移动端
 - [Cordova Support打包配置](Cordova Support打包配置)
 - [Android蓝牙打印机说明](Android蓝牙打印机说明)
 - [如何在cordova项目中添加android-native开发页面](http://10.12.5.188:10023/appdev/ionic-v1base-android/tree/vue-cordova#如何在cordova项目中添加android-native开发页面)
+- [扫码功能开发](扫码功能开发)
 
 ### 看板
 - [Ionic看板开发规范及注意事项](看板/Ionic看板开发规范及注意事项)
