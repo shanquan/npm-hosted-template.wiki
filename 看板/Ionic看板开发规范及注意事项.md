@@ -1,3 +1,14 @@
+## 基础教程
+AngularJS/Ionic/Git 教程：（菜鸟教程）
+- <https://www.runoob.com/angularjs/angularjs-tutorial.html>
+- <https://www.runoob.com/ionic/ionic-tutorial.html>
+- [ionicframework英文](https://ionicframework.com/docs/v1)
+
+内网镜像资源：
+- [ionic components](http://10.12.6.67:808/ionic-css/components)
+- [ionicons](http://10.12.6.67:808/ionicons/)
+
+## 开发规范
 1. 样式写在CSS文件或style标签块内，尽量避免在html元素写style(html,css混合不易读).
 2. 新开发功能，要求先跟后端确认接口请求和返回格式，开发内部只认两种接口格式：restclient的.http格式（用postman调试的需要转化下）、swagger.yaml格式。 确认格式后，使用mock模拟数据进行开发
 即：在前端代码中需要维护api.http以及mock文件夹里的json模拟数据文件
