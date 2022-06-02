@@ -26,6 +26,7 @@
 - [Android蓝牙打印机说明](Android蓝牙打印机说明)
 - [如何在cordova项目中添加android-native开发页面](http://10.12.5.188:10023/appdev/ionic-v1base-android/tree/vue-cordova#如何在cordova项目中添加android-native开发页面)
 - [扫码功能开发@todo](扫码功能开发)
+- [企业微信单点登录集成(持续更新中...)](企业微信单点登录集成)
 
 ### 看板
 - [Ionic看板开发规范及注意事项](看板/Ionic看板开发规范及注意事项)
