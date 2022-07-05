@@ -1,9 +1,9 @@
 ## SDK云盘路径
-/企业文件/电子事业群/执行副总裁办公室/智能制造信息部/智造开发科/设备软件类通讯协议文档/Android蓝牙打印机
+/企业文件/电子事业群/IT服务管理中心/智造开发部/智慧工厂开发科/Android/Android蓝牙打印机
 
 共享：
-<http://10.6.78.78/link?code=hfWyEWE>
-73KwrF
+<http://10.6.78.78/link?code=ORRIutE>
+Y9nu9a
 
 维护要求：每款打印机SDK需包含文档、lib文件、Demo源码项目，并提供打印机图片（与SDK同名）
 
