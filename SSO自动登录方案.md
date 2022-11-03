@@ -1,4 +1,26 @@
-## 自动登录方案
+## SSO 两种方案
+方案一：[interview/api.http/SSOlogin1](http://10.12.5.188:10023/appdev/interview/blob/frontend-whole/api.http)接口，通过`token`调用`source/checkCode`接口鉴权，目标站点需要连接`source`站点，不需要两个站点用户密码同步；
+
+方案二：[interview/api.http/SSOlogin2](http://10.12.5.188:10023/appdev/interview/blob/frontend-whole/api.http)接口获取加密密文`encrypted`，目标站点通过`login`接口解密鉴权，目标站点不需要连接`source`，需要两个站点用户密码同步；
+
+### 运营平台两种SSO兼容方案
+前端通过应用管理的URL配置`encrypted`参数或`token`参数进行判断：
+- 如果配置了`token`参数未配置`encrypted`参数，采用方案一；
+- 如果配置了`encrypted`参数，采用方案二；
+
+PS：后端用户模块也同时支持两种方案，根据系统实际情况选择。
+
+### 运营平台应用管理配置URL的格式参考
+唯一项目自动登录，token不同用户模块时需要传source参数
+- <http://xxx/login?token=123>
+- <http://xxx/login?token=123&source=xxx>
+- <http://xxx/login?encrypted=123>
+
+多项目通过增加projectId参数自动登录，如果不传projectId，则跳转到站点后需要下拉选择一个项目点确定后登录；
+- <http://xxx/login?token=123&projectId=3>
+- <http://xxx/login?token=123&source=xxx&projectId=3>
+- <http://xxx/login?encrypted=123&projectId=30>
+## 自动登录方案（方案一）
 1. 电子运营平台的用户模块与外链系统（目标系统）的用户模块不同，token存储在不同的redis中，需要接口进行互信认证；
 2. 运营平台中配置外链系统的URL和名称，运营平台访问地址为`/login?token=&source=`, source(可选)传入`window.location.host`;
 3. 外链系统登录页检测有`token`参数时，判断获取项目列表是否只有一个项目，如果只有一个项目，则调用`getAuthorityMenu`接口，传入`projectId`,`code`,`source`参数；后端接口先判断source的用户模块中code传入的token是否有效，假如有效则外链系统自动登录成功，返回外链系统的token;
