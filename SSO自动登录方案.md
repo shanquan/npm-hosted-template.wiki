@@ -20,6 +20,50 @@ PS：后端用户模块也同时支持两种方案，根据系统实际情况选
 - <http://xxx/login?token=123&projectId=3>
 - <http://xxx/login?token=123&source=xxx&projectId=3>
 - <http://xxx/login?encrypted=123&projectId=30>
+
+## 前端模板更新兼容自动登录跳转代码
+模板源码参考：<http://10.12.5.188:10023/appdev/interview/blob/frontend-whole/src/views/Login.vue>
+- Login.vue
+```js
+//... 可搜索loginDirect查看变更内容
+this.$http.getList(this.getConfigUrl("user/exi/mesSysProject"), formParam)
+          .then((res) => {
+            this.errMsg = "";
+            this.projects = res.DATA;
+            if((this.$route.query.token||this.$route.query.encrypted)&&(this.projects.length==1||this.$route.query.projectId)){
+              this.project = this.projects.length==1?this.projects[0].id:this.$route.query.projectId;
+              this.loginDirect();
+            }else if(this.$route.query.token||this.$route.query.encrypted){
+              this.loginDirectly = true;
+            }
+//...
+loginDirect(){
+      if(this.$route.query.encrypted){
+        this.loginByCiphertext()
+      }else if(this.$route.query.token){
+        this.getAuthorityMenu()
+      }
+    },
+```
+- resetPwd.vue
+```js
+//... 提示文字从接口获取
+ this.$http.resetPwd(formParam).then((res) => {
+            this.tips = res.TIPS;
+//...
+          })
+```
+- components/changePsw.vue
+```js
+this.$http.changePwd({
+            oldPwd: MD5(this.form.oldPwd+this.$root.salt).toString(),
+            newPwd: MD5(this.form.newPwd+this.$root.salt).toString()
+          }).then((res)=>{
+            this.$message.success(res.TIPS||this.$t('L00044'));
+            // ... 提示文字接口获取
+          })
+```
+
 ## 自动登录方案（方案一）
 1. 电子运营平台的用户模块与外链系统（目标系统）的用户模块不同，token存储在不同的redis中，需要接口进行互信认证；
 2. 运营平台中配置外链系统的URL和名称，运营平台访问地址为`/login?token=&source=`, source(可选)传入`window.location.host`;
