@@ -25,14 +25,23 @@ PS：后端用户模块也同时支持两种方案，根据系统实际情况选
 模板源码参考：<http://10.12.5.188:10023/appdev/interview/blob/frontend-whole/src/views/Login.vue>
 - Login.vue
 ```js
-//... 可搜索loginDirect查看变更内容
+//... 可搜索loginDirect查看自动登录相关代码修改
+// 获取项目列表后判断URL参数，是否自动登录
 this.$http.getList(this.getConfigUrl("user/exi/mesSysProject"), formParam)
           .then((res) => {
             this.errMsg = "";
             this.projects = res.DATA;
             if((this.$route.query.token||this.$route.query.encrypted)&&(this.projects.length==1||this.$route.query.projectId)){
-              this.project = this.projects.length==1?this.projects[0].id:this.$route.query.projectId;
+              if(this.projects.length==1){
+                this.project = this.projects[0].id
+              }else{
+                // 判断传入projectId是否匹配
+                let pr = this.projects.find((el) => el.id == this.$route.query.projectId);
+                if(pr)
+                this.project = this.$route.query.projectId
+              }
               this.loginDirect();
+              return;
             }else if(this.$route.query.token||this.$route.query.encrypted){
               this.loginDirectly = true;
             }
@@ -44,6 +53,7 @@ loginDirect(){
         this.getAuthorityMenu()
       }
     },
+// 拷贝loginByCiphertext、getAuthorityMenu、loginPass函数，loginPass函数内容复制login接口成功后的代码，这块不同系统可能有所不同，以各自系统为准
 ```
 - resetPwd.vue
 ```js
