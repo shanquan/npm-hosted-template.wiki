@@ -74,6 +74,16 @@ this.$http.changePwd({
           })
 ```
 
+### 待更新系统
+- [ ] Flames-- 已测试（dev已测试待合并，其他分支待修改与测试：feature-bg(BG)、feature-bg-oppo(金属三厂Gamma)、feature-pstest（BE8））-- 陈灶奇
+- [ ] Tickets -- 需处理（master,无dev）-- 陈春雄
+- [ ] WMS3.0 -- 需处理（master,asn,先合dev测试环境）-- 饶怡
+- [ ] 驾驶舱 -- 需处理(master,先合dev测试环境) -- 陈流勇
+- [ ] GBWMS -- 需处理（master,无dev,http://10.12.5.188:10023/appdev/gbwms-web，郭志超) -- 曾庆茂
+- [ ] ABUWMS -- 需处理（master,先合dev测试环境,http://10.12.5.188:10023/dc/wms-web/，李云祥） -- 曾庆茂
+- [ ] EPLM -- 需处理（master,先合dev测试环境）-- 郑艳艳
+- [ ] EMS -- 需处理（master,先合dev测试环境）-- 谢文俊
+
 ## 自动登录方案（方案一）
 1. 电子运营平台的用户模块与外链系统（目标系统）的用户模块不同，token存储在不同的redis中，需要接口进行互信认证；
 2. 运营平台中配置外链系统的URL和名称，运营平台访问地址为`/login?token=&source=`, source(可选)传入`window.location.host`;
