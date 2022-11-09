@@ -82,7 +82,7 @@ this.$http.changePwd({
 - [ ] GBWMS -- 需处理（master,无dev,http://10.12.5.188:10023/appdev/gbwms-web，郭志超) -- 曾庆茂
 - [ ] ABUWMS -- 需处理（master,先合dev测试环境,http://10.12.5.188:10023/dc/wms-web/，李云祥） -- 曾庆茂
 - [ ] EPLM -- 需处理（master,先合dev测试环境）-- 郑艳艳
-- [ ] EMS -- 需处理（master,先合dev测试环境）-- 谢文俊
+- [ ] EMS -- 需处理（master,先合dev测试环境，同时处理flames-pda项目）-- 刘绍锦
 
 ## 自动登录方案（方案一）
 1. 电子运营平台的用户模块与外链系统（目标系统）的用户模块不同，token存储在不同的redis中，需要接口进行互信认证；
