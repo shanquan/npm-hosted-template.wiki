@@ -46,6 +46,29 @@ this.$http.getList(this.getConfigUrl("user/exi/mesSysProject"), formParam)
               this.loginDirectly = true;
             }
 //...
+login(){
+//... 
+this.$http
+        .login(user)
+        .then((response) => {
+          if (response.DATA.IS_CHANGE_PWD == true) {
+            this.isChangePwd = true;
+            return false;
+          }
+          if (this.remember) {
+            localStorage.setItem(
+              "aUser",
+              AES.encrypt(JSON.stringify(user), nonce).toString()
+            );
+          } else {
+            localStorage.removeItem("aUser");
+          }
+          // 提取login接口成功后的代码，作为新建公共loginPass函数内容
+          this.loginPass(response);
+        }).catch((err) => {
+          this.errMsg = err.MESSAGE || err.toString();
+        });
+},
 loginDirect(){
       if(this.$route.query.encrypted){
         this.loginByCiphertext()
@@ -53,11 +76,12 @@ loginDirect(){
         this.getAuthorityMenu()
       }
     },
-// 拷贝loginByCiphertext、getAuthorityMenu、loginPass函数，loginPass函数内容复制login接口成功后的代码，这块不同系统可能有所不同，以各自系统为准
+// 拷贝loginByCiphertext、getAuthorityMenu
+// 新增loginPass函数（不同系统可能内容有所不同，以各自系统为准），直接拷贝其他项目的可能引起登录功能异常
 ```
 - resetPwd.vue
 ```js
-//... 提示文字从接口获取
+//... 提示文字从接口获取，搜索tips查看改动地方
  this.$http.resetPwd(formParam).then((res) => {
             this.tips = res.TIPS;
 //...
@@ -66,8 +90,7 @@ loginDirect(){
 - components/changePsw.vue
 ```js
 this.$http.changePwd({
-            oldPwd: MD5(this.form.oldPwd+this.$root.salt).toString(),
-            newPwd: MD5(this.form.newPwd+this.$root.salt).toString()
+            //...
           }).then((res)=>{
             this.$message.success(res.TIPS||this.$t('L00044'));
             // ... 提示文字接口获取
@@ -76,16 +99,16 @@ this.$http.changePwd({
 - [OA登录集成代码提交](http://10.12.5.188:10023/appdev/interview/commit/998bde48ddea920e43ce7c4a690b602caad2f7c6)
 
 ### 待更新系统
-- [ ] Flames -- （在feature-zgg-添加自动登录方案 分支基础上添加“OA登录集成”并合并dev测试分支，下周其他分支待修改与测试：feature-bg(BG)、feature-bg-oppo(金属三厂Gamma)、feature-pstest（BE8））-- 
+- [ ] Flames -- （在feature-zgg-添加自动登录方案 分支基础上添加“OA登录集成”并合并dev测试分支，其他分支待修改与测试：feature-bg(BG)、feature-bg-oppo(金属三厂Gamma)、feature-pstest（BE8））-- 
 - [ ] Tickets -- 需处理（master,无dev）-- 
 - [ ] WMS3.0 -- 需处理（master,asn,先合dev测试环境）-- 
 - [ ] 驾驶舱 -- 需处理(master,先合dev测试环境) -- 
-- [ ] EPLM -- 需处理（master,先合dev测试环境）-- 
+- [ ] EPLM -- 待确认（master,先合dev测试环境）-- 邝秋红（登录接口不同）
 - [ ] EMS -- 需处理（master,先合dev测试环境）-- 
 - [ ] EOPS -- 需处理（master,先合dev测试环境）-- 
-- [ ] EPMS -- 需处理（master,先合dev测试环境）-- 
-- [ ] GBWMS -- 需处理（master,无dev,http://10.12.5.188:10023/appdev/gbwms-web，郭志超) -- 
-- [ ] ABUWMS -- 需处理（master,先合dev测试环境,http://10.12.5.188:10023/dc/wms-web/，李云祥） -- 
+- [ ] EPMS -- 需处理（master,先合dev测试环境）-- 孙思妍
+- [ ] GBWMS -- 待确认（master,无dev,http://10.12.5.188:10023/appdev/gbwms-web，郭志超) -- 
+- [ ] ABUWMS -- 待确认（master,先合dev测试环境,http://10.12.5.188:10023/dc/wms-web/，李云祥） -- 
 
 ## 自动登录方案（方案一）
 1. 电子运营平台的用户模块与外链系统（目标系统）的用户模块不同，token存储在不同的redis中，需要接口进行互信认证；
