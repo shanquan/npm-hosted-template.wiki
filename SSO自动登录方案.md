@@ -99,16 +99,16 @@ this.$http.changePwd({
 - [OA登录集成代码提交](http://10.12.5.188:10023/appdev/interview/commit/998bde48ddea920e43ce7c4a690b602caad2f7c6)
 
 ### 待更新系统
-- [ ] Flames -- （在feature-zgg-添加自动登录方案 分支基础上添加“OA登录集成”并合并dev测试分支，其他分支待修改与测试：feature-bg(BG)、feature-bg-oppo(金属三厂Gamma)、feature-pstest（BE8））-- 
-- [ ] Tickets -- 需处理（master,无dev）-- 
-- [ ] WMS3.0 -- 需处理（master,asn,先合dev测试环境）-- 
-- [ ] 驾驶舱 -- 需处理(master,先合dev测试环境) -- 
-- [ ] EPLM -- 待确认（master,先合dev测试环境）-- 邝秋红（登录接口不同）
-- [ ] EMS -- 需处理（master,先合dev测试环境）-- 
-- [ ] EOPS -- 需处理（master,先合dev测试环境）-- 
-- [ ] EPMS -- 需处理（master,先合dev测试环境）-- 孙思妍
-- [ ] GBWMS -- 待确认（master,无dev,http://10.12.5.188:10023/appdev/gbwms-web，郭志超) -- 
-- [ ] ABUWMS -- 待确认（master,先合dev测试环境,http://10.12.5.188:10023/dc/wms-web/，李云祥） -- 
+- [ ] Flames -- 叶杰鑫（在feature-zgg-添加自动登录方案 分支基础上添加“OA登录集成”并合并dev测试分支，其他分支待修改与测试：feature-bg(BG)、feature-bg-oppo(金属三厂Gamma)、feature-pstest（BE8））
+- [ ] Tickets -- 陈灶奇（master,无dev）
+- [ ] WMS3.0 -- 饶怡（master,asn,先合dev测试环境）
+- [ ] 驾驶舱 -- 叶杰鑫(master,先合dev测试环境)
+- [ ] EPLM -- 邝秋红（master,先合dev测试环境）-- 登录接口不同，encrypted方案已有，待与黄鸿达确认
+- [ ] EMS -- 陈懿臻（master,先合dev测试环境）-- dev分支已测试，建议master新开发分支按前端方案开发
+- [ ] EOPS -- 饶怡（master,先合dev测试环境）-- dev分支已测试，建议master新开发分支按前端方案开发
+- [ ] EPMS -- 刘绍锦（master,先合dev测试环境）-- 孙思妍周日再检查和测试一遍
+- [ ] GBWMS -- （master,无dev,http://10.12.5.188:10023/appdev/gbwms-web，郭志超) -- 待确认，先不处理
+- [ ] ABUWMS -- （master,先合dev测试环境,http://10.12.5.188:10023/dc/wms-web/，李云祥） -- 待确认，先不处理
 
 ## 自动登录方案（方案一）
 1. 电子运营平台的用户模块与外链系统（目标系统）的用户模块不同，token存储在不同的redis中，需要接口进行互信认证；
