@@ -96,7 +96,8 @@ this.$http.changePwd({
             // ... 提示文字接口获取
           })
 ```
-- [OA登录集成代码提交](http://10.12.5.188:10023/appdev/interview/commit/998bde48ddea920e43ce7c4a690b602caad2f7c6)
+
+[OA登录集成前端代码提交](http://10.12.5.188:10023/appdev/interview/commit/998bde48ddea920e43ce7c4a690b602caad2f7c6)
 
 ### 待更新系统
 - [ ] Flames -- 叶杰鑫（在feature-zgg-添加自动登录方案 分支基础上添加“OA登录集成”并合并dev测试分支，其他分支待修改与测试：feature-bg(BG)、feature-bg-oppo(金属三厂Gamma)、feature-pstest（BE8））
@@ -136,8 +137,14 @@ this.$http.changePwd({
 - 待确认方案：1. 企业微信外网平台如何安全地（检测登录凭证）开通内部服务端口（FLAMES/WMS）；2. 不同用户模块是否需要统一数据源，并支持异地多节点高可用架构；
 
 ## 信息中心SSO集成
-- OA中跳转内部应用：URL拼接code参数传递信息中心SSO登录凭证，getAuthorityMenu接口增加一个参数code(原code参数改名token，以区分内部系统和信息中心凭证)，checkCode转为调用OA的接口验证OK后通过工号返回数据；
-- 内部应用跳OA：待确认方案
+- [x] 内部系统支持OA工号和密码登录
+
+具体方案：
+
+前端加载时调用`getPublicKey`接口获取公钥，获取公钥成功后，密码框图标变成两把锁，`submitForm`登录按钮提交时，判断是否有`publicKey`，如果有就调集成OA登录的接口`loginWithOaAuthentication`，`header`请求头中增加传递RSA加密后的原文密码。参考：[OA登录集成前端代码提交](http://10.12.5.188:10023/appdev/interview/commit/998bde48ddea920e43ce7c4a690b602caad2f7c6)
+
+- OA中跳转内部应用（@todo）：URL拼接code参数传递信息中心SSO登录凭证，getAuthorityMenu接口增加一个参数code(原code参数改名token，以区分内部系统和信息中心凭证)，checkCode转为调用OA的接口验证OK后通过工号返回数据；
+- 内部应用跳OA(@todo)：待确认方案
 
 ## 员工权限申请流程
 方案参考：运营平台需要维护系统数据按`sysCode`和系统URL维护，流程表单中的系统下拉框选择后，可根据sysCode和系统URL获取系统的项目列表。增加`getAuthorityRoles`接口，参数和`getAuthorityMenu`一致，调用后也是先执行`checkCode`的逻辑，验证通过后则返回目标系统的所有角色数据；通过这个接口可实现在运营平台的流程中选择系统和项目后获取这个系统项目下的所有角色。
