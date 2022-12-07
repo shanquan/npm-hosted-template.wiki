@@ -108,8 +108,8 @@ this.$http.changePwd({
 - [x] EMS -- 陈懿臻（master,先合dev测试环境）-- 
 - [x] EOPS -- 饶怡（master,先合dev测试环境）
 - [x] EPMS -- 刘绍锦（master,先合dev测试环境）
-- [ ] GBWMS -- （master,无dev,http://10.12.5.188:10023/appdev/gbwms-web，郭志超) -- 待确认，先不处理
-- [ ] ABUWMS -- （master,先合dev测试环境,http://10.12.5.188:10023/dc/wms-web/，李云祥） -- 待确认，先不处理
+- [x] GBWMS -- （master,无dev,http://10.12.5.188:10023/appdev/gbwms-web，郭志超) -- 陈春雄
+- [x] ABUWMS -- （master,先合dev测试环境,http://10.12.5.188:10023/dc/wms-web/，李云祥） -- 曾庆茂
 
 ## 自动登录方案（方案一）
 1. 电子运营平台的用户模块与外链系统（目标系统）的用户模块不同，token存储在不同的redis中，需要接口进行互信认证；
