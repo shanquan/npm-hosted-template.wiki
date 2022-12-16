@@ -69,6 +69,28 @@ this.$http.axios.post(`${this.$http.mes_url}mesTraceabilityReport/exportNew`,for
           URL.revokeObjectURL($a.href);
       })
 ```
+### 接口配置
+`showError`用于配置接口异常是否执行统一拦截器报错，默认`true`。如某个接口不需要执行统一拦截器，配置为`false`;
+
+`showLoading`用于配置接口请求过程中是否显示加载框，默认`false`, 如某个接口请求延时较大，可设置为`true`, 显示加载框优化用户体验；
+
+一种通过`this.$http`配置，写法简单，大多都使用这种，不过页面首次自动加载时可能无效，示例：
+```js
+this.$http.showError = false;
+this.$http.axios.post("user/exi/mesSysMsg/getList", data).then((res) => {
+            // ...
+          })
+```
+另一种通过在请求`headers`中添加配置，页面首次加载时建议采用此种方式配置，示例：
+```js
+this.$http.axios.post("user/exi/mesSysMsg/getList", data ,{
+            headers: {
+                'showError': false
+            }
+          }).then((res) => {
+            // ...
+          })
+```
 
 ### promptError配置
 `api.js`中的`promptError`配置用于接口报错后的处理方式，web模式（系统默认）为`true`,即自动弹窗报错，~~如不需要弹窗报错则将接口名称加入`BYPASS`数组中；~~ (新模板中已取消BYPASS，改为手动设置showError)
