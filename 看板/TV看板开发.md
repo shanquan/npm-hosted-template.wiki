@@ -12,6 +12,8 @@
 
 ![截屏2022-10-25_14.52.00](uploads/1ffd40d45141caca1f99a9f94fee3eed/截屏2022-10-25_14.52.00.png)
 
+[Ref Issue](http://10.12.5.188:10023/appdev/interview/issues/14)
+
 ## Ionic看板新模板
 项目地址：<http://10.12.5.188:10023/appdev/board/ionic-echart-template>
 
