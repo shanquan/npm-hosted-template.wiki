@@ -27,6 +27,7 @@
 - [Cordova Support打包配置](Cordova Support打包配置)
 - [Android蓝牙打印机说明](Android蓝牙打印机说明)
 - [如何在cordova项目中添加android-native开发页面](http://10.12.5.188:10023/appdev/ionic-v1base-android/tree/vue-cordova#如何在cordova项目中添加android-native开发页面)
+- [日志@todo](日志调试)
 - [扫码功能开发@todo](扫码功能开发)
 - [兼容性处理](兼容性处理)
 
