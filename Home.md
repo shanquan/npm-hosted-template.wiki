@@ -32,7 +32,7 @@
 
 ### 看板
 - [Ionic看板开发规范及注意事项](看板/Ionic看板开发规范及注意事项)
-- [AngularJS echarts封装@todo](看板/Ionic看板新模板)
+- [Ionic看板新模板@todo](看板/Ionic看板新模板)
 
 ### 异常问题处理
 - [Android 11 eth0 Mac地址](Android11网口MAC地址获取)
