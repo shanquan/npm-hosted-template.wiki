@@ -23,6 +23,7 @@
 - [流程动态表单设计说明](流程动态表单设计说明)
 
 #### 移动端
+- [PDA开发说明](PDA开发说明)
 - [Cordova Support打包配置](Cordova Support打包配置)
 - [Android蓝牙打印机说明](Android蓝牙打印机说明)
 - [如何在cordova项目中添加android-native开发页面](http://10.12.5.188:10023/appdev/ionic-v1base-android/tree/vue-cordova#如何在cordova项目中添加android-native开发页面)
