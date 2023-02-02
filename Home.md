@@ -23,6 +23,7 @@
 - [流程动态表单设计说明](流程动态表单设计说明)
 
 #### 移动端
+- [Android PDA运行环境要求](Android PDA运行环境要求)
 - [PDA开发说明](PDA开发说明)
 - [Cordova Support打包配置](Cordova Support打包配置)
 - [Android蓝牙打印机说明](Android蓝牙打印机说明)
