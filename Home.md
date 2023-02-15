@@ -24,7 +24,7 @@
 
 #### 移动端
 - [Android PDA运行环境要求](Android PDA运行环境要求)
-- [PDA开发说明](PDA开发说明)
+- [Android PDA开发说明](PDA开发说明)
 - [Cordova Support打包配置](Cordova Support打包配置)
 - [Android蓝牙打印机说明](Android蓝牙打印机说明)
 - [如何在cordova项目中添加android-native开发页面](http://10.12.5.188:10023/appdev/ionic-v1base-android/tree/vue-cordova#如何在cordova项目中添加android-native开发页面)
@@ -36,7 +36,7 @@
 - 电视看板运行环境要求
       - 品牌：小米（测试分辨率960*540）
       - Android版本：>=9.0
-- [AJ集成看板](http://10.12.5.188:10023/appdev/interview/issues/6)
+- [看板报表统一设计](http://10.12.5.188:10023/appdev/interview/issues/14)
 - [Ionic看板开发规范及注意事项](看板/Ionic看板开发规范及注意事项)
 - [TV看板开发（Ionic看板新模板）@todo](看板/TV看板开发)
 
