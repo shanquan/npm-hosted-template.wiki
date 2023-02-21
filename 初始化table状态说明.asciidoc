@@ -10,6 +10,7 @@
             :needSelection="needSelection"
     >
     </customsize-table>
+
 ### 2.初始化key值，可以初始化为一个随机数:
 
  data() {
@@ -17,6 +18,7 @@
          randomKey: Math.random()
          }
             }
+
 ### 3.更改key值，重置组件：
       refreshTable() {
          this.randomKey = Math.random();
