@@ -23,3 +23,10 @@
       refreshTable() {
          this.randomKey = Math.random();
               }
+
+### 4.在调用getPage接口后，在回调事件中调用refreshTable()方法，初始化table状态：
+  this.$http.post(`ms/exi/wmsPickingTasksBoard/getPickingTasksBoardPage`, this.formParam).then(response=>{
+       this.list = response.DATA.page;
+       this.total = response.DATA.total;
+       this.refreshTable();
+       })
