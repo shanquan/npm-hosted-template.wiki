@@ -15,5 +15,5 @@
                  }
 3.更改key值，重置组件：
           refreshTable() {
-            this.randomKey = Math.random();
+            **this.randomKey = Math.random();**
           },
