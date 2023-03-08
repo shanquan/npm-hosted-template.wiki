@@ -23,8 +23,8 @@
       refreshTable() {
          this.randomKey = Math.random();
          setTimeout(() => {
-            this.$root.resizeTable();
-         }, 1);
+              this.$root.resizeTable();
+         }, 0);
       }
 
 ### 4.在调用getPage接口后，在回调事件中调用refreshTable()方法，初始化table状态：
