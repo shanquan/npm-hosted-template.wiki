@@ -33,3 +33,9 @@
        this.total = response.DATA.total;
        this.refreshTable();
        })
+#### 二、直接更改想让表格下方或者右方的滚动条位置复原其实也很简单，首先我们需要在el-table标签中加上ref属性 让它的值与你当前表格绑定的数据源一致。
+       随后如果你想重置横向滚动条需要使用的代码为:
+      this.$refs.tableData.bodyWrapper.scrollLeft = 0;
+       纵向滚动条代码为：
+      this.$refs.tableData.bodyWrapper.scrollTop = 0;
+      tableData为当前ref绑定值：
