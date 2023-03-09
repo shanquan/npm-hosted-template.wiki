@@ -1,3 +1,5 @@
+### 一.通过更改key值重置table：
+
 ### 1.给需要初始化的标签或者组件加上key值，key取一个变量:
     <customsize-table
             :tableData="list"
