@@ -122,6 +122,18 @@ this.$http.login(user).then(response => {
  */
 ```
 
+PDA模式，headers中添加playPassAudio和playFailAudio配置支持接口成功/失败提示音频
+```js
+this.$http.axios.post("user/exi/mesSysMsg/getList", data ,{
+            headers: {
+                'playPassAudio': true,
+                'playFailAudio': true,
+            }
+          }).then((res) => {
+            // ...
+          })
+```
+
 ### async/await
 使用`async/await`语法糖，可同步方式写异步调用，示例：
 ```js
