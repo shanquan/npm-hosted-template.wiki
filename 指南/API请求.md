@@ -10,7 +10,7 @@ proxy: {
                 ws: true,
                 changeOrigin: true
             },
-            '/zatanna/*': {
+            '/zatanna//*': {
                 target: process.env.VUE_APP_LOCAL,
                 changeOrigin: true,
                 pathRewrite: {
@@ -30,7 +30,7 @@ proxy: {
                 ws: true,
                 changeOrigin: true
             },
-            '^/zatanna/*': {
+            '/zatanna//*': {
                 target: process.env.VUE_APP_DEV,
                 changeOrigin: true
             }
