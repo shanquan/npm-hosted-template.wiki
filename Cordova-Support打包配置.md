@@ -22,6 +22,9 @@ PS：*cordova-android 7.1.1, use `http://` and better to use `./`*
 
 3. font-size with px in css may cause problems, fonts look like bigger(5~10px) in size on mobile. And mobile width should be >= `360px`
 
+### Android 11 返回按键延迟或无响应问题
+abuwms打包项目使用的是cordova-android 5.1.1版本，前几天在最新的Android 11版本PDA上测试物理返回按键有异常，abuwms以及gbwms两个仓库的打包地址需要更换到237 ionic-v1base-android路径下，cordova-android版本8.0打包返回按键是正常的。（看板打包环境可不用更换，电视的Android系统更新比较慢）
+
 ### 添加平台样式
 在`App.vue`中的根节点添加`:class="$util.mobileClass()"`,然后在CSS中添加`.android`或`.ios`选择器即可,例：
 
