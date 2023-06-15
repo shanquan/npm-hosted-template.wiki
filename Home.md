@@ -22,6 +22,8 @@
 - [流程表单样式开发](指南/流程表单样式开发)
 - [流程动态表单设计说明](流程动态表单设计说明)
 - [初始化table滚动条位置](初始化table滚动条位置)
+- [FLAMES前端routers与分支合并优化](FLAMES前端routers优化与分支合并注意事项)
+- [vue-cli升级vite](vue-cli升级vite)
 
 #### 移动端
 - [Android PDA运行环境要求](Android PDA运行环境要求)
