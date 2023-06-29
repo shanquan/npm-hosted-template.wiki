@@ -83,4 +83,5 @@ configureWebpack: {
 ```
 
 ### REF
+- [Vite介绍和原理解析](https://juejin.cn/post/6992200385561624607)
 - [vue-cli 老项目 vite 迁移记录](https://juejin.cn/post/7010571160060428318)
