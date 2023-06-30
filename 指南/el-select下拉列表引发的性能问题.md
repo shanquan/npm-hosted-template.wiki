@@ -2,7 +2,7 @@
 
 1. 最简单，页面加载时调接口获取所有数据直接加载，适合**数据量不超过200条**
 ```html
-<el-select v-model="form.shoporder" :loading="shoporderLoading" clearable filterable>
+<el-select v-model="form.shoporder" @visible-change="shoporderVisibleChange" :loading="shoporderLoading" clearable filterable>
     <el-option
     v-for="shoporder in shoporderList"
     :key="shoporder.id"
@@ -19,11 +19,22 @@ this.$http.getList("mesShoporder", {}).then((res) => {
   this.shoporderList = res.DATA;
   this.shoporderLoading = false;
 });
+//...
+shoporderVisibleChange(flag) {
+      // 打开下拉框，如果值清空则重新检索数据源
+      if (flag&&!this.form.shoporder) {
+        this.shoporderLoading = true;
+        this.$http.getList("mesShoporder", {}).then((res) => {
+          this.shoporderList = res.DATA;
+          this.shoporderLoading = false;
+        });
+      }
+}
 ```
 
 2. 当**数据量在1千~2万之间**时，页面生成大量dom，会影响性能。所以缓存列表数据，需要增加条件筛选，每次仅显示30条左右。代码示例如下：
 ```html
-<el-select filterable :filter-method="filterMethod" v-model="checkListDefines.shoporders" multiple clearable :placeholder="$t('pleaseSelect')">
+<el-select filterable :filter-method="filterMethod" @visible-change="shoporderVisibleChange" v-model="checkListDefines.shoporders" multiple clearable :placeholder="$t('pleaseSelect')">
   <el-option
     v-for="item in filterList"
     :key="item.id"
@@ -51,11 +62,17 @@ filterMethod(qs){
   //        return idx<30 || el.id == this.form.matGroupName
   //  });
 }
+// 打开下拉框，如果值清空则重新检索数据源
+shoporderVisibleChange(flag){
+  if(flag&&!this.form.shoporder){
+    this.filterMethod()
+  }
+}
 ```
 
 3. 当**数据量>10万**时，建议通过接口查询列表，不在页面缓存列表，通过输入字符每次调getPage接口查询匹配列表（对接口的调用次数会有所增加）
 ```html
-<el-select filterable remote :remote-method="remoteMethod" v-model="checkListDefines.shoporders" multiple clearable :placeholder="$t('pleaseSelect')">
+<el-select filterable remote :remote-method="remoteMethod" @visible-change="shoporderVisibleChange" v-model="checkListDefines.shoporders" multiple clearable :placeholder="$t('pleaseSelect')">
   <el-option
     v-for="item in shoporderList"
     :key="item.id"
@@ -66,14 +83,18 @@ filterMethod(qs){
 ```
 ```js
 remoteMethod(qs) {
-  if (qs !== '') {
-    this.$http.getPage("mesShoporder", {
-      shoporder: qs
-    },1,30).then(res=>{
-      this.shoporderList = res.DATA.page
-    })
-  } else {
-    this.shoporderList = [];
+  let param = {}
+  if(qs){
+    param.shoporder = qs
+  }
+  this.$http.getPage("mesShoporder",param,1,30).then(res=>{
+    this.shoporderList = res.DATA.page
+  })
+}
+// 打开下拉框，如果值清空则重新检索数据源
+shoporderVisibleChange(flag){
+  if(flag&&!this.form.shoporder){
+    this.remoteMethod()
   }
 }
 ```
