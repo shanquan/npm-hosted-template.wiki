@@ -70,7 +70,22 @@
 3. `vite.config.js`中需添加`process.env.BASE_URL = "/admin"`, vue-cli中会自动添加
 4. 仅vite构建时（未安装@vue/cli-plugin-babel），`babel.config.js`，`presets`配置为`@babel/env`，不支持`@vue/app`
 5. 支持路由和语言包自动加载的项目，vite和vue-cli支持的语法不同，`@originjs/vite-plugin-require-context`插件支持兼容；
-6. `commonJS`支持（`Qs`及`@riophae/vue-treeselect`）需要安装配置`@originjs/vite-plugin-commonjs`;
+6. `commonJS`支持（`Qs`及`@riophae/vue-treeselect`）需要安装配置`@originjs/vite-plugin-commonjs`；
+```js
+import { viteCommonjs } from '@originjs/vite-plugin-commonjs'
+//...
+return defineConfig({
+plugins: [
+            viteCommonjs(),
+//...
+],
+//...
+optimizeDeps:{
+            exclude:['el-input-ex'], //`el-input-ex`的`vue`扩展问题
+            include:['@riophae/vue-treeselect']
+        },
+})
+```
 7. `node_modules`中的包默认被排除在预构建之外，比如`el-input-ex`的`vue`扩展问题以及`user-sys`包的`require-context`未能处理，待解决；
 x. `user-sys^1.0.6`后的版本同时支持vite和vue-cli自动加载，如果要在vue-cli项目中升级`user-sys^1.0.6`遇到`import.meta.glob`报错，需要在`vue.config.js`中配置：
 ```js
