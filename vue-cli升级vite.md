@@ -87,6 +87,7 @@ optimizeDeps:{
 })
 ```
 7. `node_modules`中的包默认被排除在预构建之外，比如`el-input-ex`的`vue`扩展问题（optimizeDeps.exclude配置后OK）以及`user-sys`包的`require-context`问题（暂时无法解决，已删除私有包中的`require-context`语法）
+8. @todo `G6Editor`,`ajreport`,`vform-build`等第三方依赖测试`vite`打包都存在问题；
 
 ### REF
 - [Vite介绍和原理解析](https://juejin.cn/post/6992200385561624607)
