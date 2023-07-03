@@ -86,18 +86,7 @@ optimizeDeps:{
         },
 })
 ```
-7. `node_modules`中的包默认被排除在预构建之外，比如`el-input-ex`的`vue`扩展问题以及`user-sys`包的`require-context`未能处理，待解决；
-x. `user-sys^1.0.6`后的版本同时支持vite和vue-cli自动加载，如果要在vue-cli项目中升级`user-sys^1.0.6`遇到`import.meta.glob`报错，需要在`vue.config.js`中配置：
-```js
-configureWebpack: {
-        module: {
-            rules:[{
-                test: /router.*.js|zh-CN.*.js/,
-                loader: require.resolve('@open-wc/webpack-import-meta-loader'),
-            }],
-        }
-    },
-```
+7. `node_modules`中的包默认被排除在预构建之外，比如`el-input-ex`的`vue`扩展问题（optimizeDeps.exclude配置后OK）以及`user-sys`包的`require-context`问题（暂时无法解决，已删除私有包中的`require-context`语法）
 
 ### REF
 - [Vite介绍和原理解析](https://juejin.cn/post/6992200385561624607)
