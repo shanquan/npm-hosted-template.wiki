@@ -1,0 +1,26 @@
+
+WMS3 无token调用 Flames 
+
+1.表 MES_IP_URI_FILTER ip接口过滤配置
+	配置 调用方IP地址，URI等参数[IP, PRO_IP, URI]
+	其中如果你配了自己地址的，记得关闭代理来访问
+
+
+2.默认使用假令牌，
+不传任何信息，调用人：User{workNo:"IP_FILTER", name:"IP_FILTER"}
+如果headers中传了workNo，会根据workNo在被调用方的用户模块去找这个用户，如果没有就还是未登录，如果有的话 User就是那个用户
+
+
+3.此功能针对没有token开发的，如果你headers里面已经有了token，不管正确与否都不会走这个逻辑
+
+
+4.调用接口，需和被调用方确认接口中并未调用Feign接口，因为暂时无法将 假令牌 写入 request.headers
+所以如果被调用接口中调用了Feign接口，一样的未登录，还可能造成未知异常
+
+
+使用此逻辑的开发一定要自己去看下这个逻辑的实现，入口在下面 dev分支
+com.byd.mes.user.api.config.BYDTokenAuthenticationFilter#getAuthentication
+
+
+目前已推送功能至测试环境
+http://10.12.5.188:20003/ 的 Zatanna RT 服务
