@@ -8,7 +8,11 @@ proxy: {
             '/user/*': {
                 target: process.env.VUE_APP_DEV,
                 ws: true,
-                changeOrigin: true
+                changeOrigin: true,
+                // proxyTimeout: 60000,
+                // onProxyReq: (proxyReq)=>{
+                //     console.log(proxyReq.getHeader('host')+proxyReq.path)
+                // }
             },
             '/zatanna//*': {
                 target: process.env.VUE_APP_LOCAL,
