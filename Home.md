@@ -31,10 +31,9 @@
 - [Cordova Support打包配置](Cordova Support打包配置)
 - [Android蓝牙打印机说明](Android蓝牙打印机说明)
 - [如何在cordova项目中添加android-native开发页面](http://10.12.5.188:10023/appdev/ionic-v1base-android/tree/vue-cordova#如何在cordova项目中添加android-native开发页面)
+- [vConsole日志](http://10.12.5.188:10023/appdev/interview/issues/10)
 - [Android模拟器查看adb日志](日志调试)
-- [vConsole日志](vConsole日志)
-- [Android本地文件日志@todo](Android本地文件日志)
-- [Ionic本地文件日志需file插件@deprecated](http://10.12.5.188:10023/appdev/gbwms/commit/0ed305de01f68bf4c25278579730569e07bcc158)
+- [Android本地文件日志@todo](Android本地文件日志)(http://10.12.5.188:10023/appdev/gbwms/commit/0ed305de01f68bf4c25278579730569e07bcc158)
 - [扫码功能开发@todo](扫码功能开发)
 - [兼容性处理](兼容性处理)
 
