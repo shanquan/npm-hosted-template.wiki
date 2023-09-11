@@ -28,6 +28,7 @@
 #### 移动端
 - [Android PDA运行环境要求](Android PDA运行环境要求)
 - [Android PDA开发说明](PDA开发说明)
+- [PDA紧急打包与异常处理](http://10.12.5.188:10023/appdev/flames-pda/issues/1)
 - [Cordova Support打包配置](Cordova Support打包配置)
 - [Android蓝牙打印机说明](Android蓝牙打印机说明)
 - [如何在cordova项目中添加android-native开发页面](http://10.12.5.188:10023/appdev/ionic-v1base-android/tree/vue-cordova#如何在cordova项目中添加android-native开发页面)
