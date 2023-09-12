@@ -8,7 +8,7 @@ Y9nu9a
 维护要求：每款打印机SDK需包含文档、lib文件、Demo源码项目，并提供打印机图片（与SDK同名）
 
 ## 源码项目
-- LPK130
+- 富士通LPK130(https://detail.zol.com.cn/label_printer/index1164305.shtml)
 - CPCL（厦门汉印）
 - PDA打印一体机
 - SNBC（新北洋）
