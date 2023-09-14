@@ -26,5 +26,5 @@ Y9nu9a
 4. 是否支持Android系统打印机免驱直连（Mopria Print Service）
 
 ## TODO
-- [x] CPCL打印机支持图片打印，修改之前的打印方案为图片打印方案
+- [x] LPK130打印机打印图片标签，每张6~7s存在性能问题，不适合WMS3Pda的打印方案
 - [x] 新WMS3.0系统打印模板支持图片接口，传递给Android端/Web网页端/客户端进行蓝牙打印
