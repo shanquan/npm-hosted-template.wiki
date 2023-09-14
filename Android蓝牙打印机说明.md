@@ -13,15 +13,15 @@ Y9nu9a
 - PDA打印一体机
 - SNBC（新北洋）
 
-`D9OneFacWMS`项目包含LPK130和PDA打印一体机的集成，后面已全部迁移至`D9OneFacMes/wms`模块（wms web）源码中，D9OneFacWMS项目不再维护；
+## 打印机适配项目记录
+- `D9OneFacWMS`项目包含LPK130和PDA打印一体机的集成，后面已全部迁移至`D9OneFacMes/wms`模块（wms web）源码中，D9OneFacWMS项目不再维护；
+- `D9TwoFacWMS`项目包含LPK130和CPCL；
 
-`D9TwoFacWMS`项目包含LPK130和CPCL；
-
-[vmi wms](http://10.12.5.188:10023/appdev/ionic-v1base-android/tree/vmi-wms)项目使用SNBC，此型号不推荐；
+[vmi wms，已弃用](http://10.12.5.188:10023/appdev/ionic-v1base-android/tree/vmi-wms)项目使用SNBC，此型号不推荐；
 
 ## 开发要求
 1. 优先已适配过的打印机型号
-2. 是否支持传输标签图片打印
+2. 是否支持传输标签图片打印，图片打印响应速度是否满足要求？
 3. 是否支持脚本文本设计标签并打印
 4. 是否支持Android系统打印机免驱直连（Mopria Print Service）
 
