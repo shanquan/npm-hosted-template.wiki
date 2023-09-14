@@ -14,6 +14,8 @@ Path:
 ![path2](uploads/f5ef6fa047a2bcedcd896400431d548c/path2.png)
 
 ### 打包项目说明
+其中`aubwms`和`ionic-v1base-android`必须完成本地配置及打包成功（云盘均可下载），237上除了`D:\wwl`下的远程打包环境仅供临时紧急异常打包使用，后续APP打包默认使用本地电脑环境编译，237上其他人的打包项目及备份资料会统一在2023/09/22进行删除清理。
+
 1. .\abuwms: abuwms,gbwms,wipwms(ionic PDA，Android 11的PDA存在返回慢的问题，需替换为ionic-v1base-android项目打包)
 2. .\tvBuild: 看板（默认横屏）
 3. .\TVtemplates: 看板(支持应用内升级)
