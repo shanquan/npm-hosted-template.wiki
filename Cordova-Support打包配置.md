@@ -1,4 +1,23 @@
-mock and router(import) are not supported on IOS, because of [cordova-ios加载本地文件问题](https://blog.csdn.net/weixin_45410246/article/details/110483114)
+## Android打包环境配置说明
+所需安装软件均可以在云盘以下路径下载：/企业文件/电子事业群/IT服务管理中心/智造开发部/智慧工厂开发科/Android/cordova打包配置
+
+### 安装环境
+- nodejs
+- jdk（云盘:jdk-8u77-windows-x64.exe，配置环境变量：JAVA_HOME）
+- Android SDK(云盘：ASDK.rar，配置环境变量：ANDROID_HOME)
+- gradle（云盘：.gradle_v2.2.1_v4.10.3.zip，配置环境变量：GRADLE_USER_HOME）
+
+环境变量示例：
+![path1](uploads/90f7bd2837d841885f5a4bf4d4890182/path1.png)
+
+Path:
+![path2](uploads/f5ef6fa047a2bcedcd896400431d548c/path2.png)
+
+### 打包项目说明
+1. .\abuwms: abuwms,gbwms,wipwms(ionic PDA，Android 11的PDA存在返回慢的问题，需替换为ionic-v1base-android项目打包)
+2. .\tvBuild: 看板（默认横屏）
+3. .\TVtemplates: 看板(支持应用内升级)
+4. .\ionic-v1base-android: flamesPda、emsPda(vue PDA)
 
 ### Cordova Support
 get android project: <br>
@@ -21,6 +40,9 @@ PS：*cordova-android 7.1.1, use `http://` and better to use `./`*
 ```
 
 3. font-size with px in css may cause problems, fonts look like bigger(5~10px) in size on mobile. And mobile width should be >= `360px`
+
+## FAQ
+mock and router(import) are not supported on IOS, because of [cordova-ios加载本地文件问题](https://blog.csdn.net/weixin_45410246/article/details/110483114)
 
 ### Android 11 返回按键延迟或无响应问题
 abuwms打包项目使用的是cordova-android 5.1.1版本，前几天在最新的Android 11版本PDA上测试物理返回按键有异常，abuwms以及gbwms两个仓库的打包地址需要更换到237 ionic-v1base-android路径下，cordova-android版本8.0打包返回按键是正常的。（看板打包环境可不用更换，电视的Android系统更新比较慢）
