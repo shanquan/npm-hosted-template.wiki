@@ -9,7 +9,7 @@ Y9nu9a
 
 ## 源码项目
 - 富士通LPK130(https://detail.zol.com.cn/label_printer/index1164305.shtml)
-- CPCL（厦门汉印）
+- 厦门汉印iMOVE-3pro, CPCL(https://cn.idprt.com/Products/iMOVE_3pro.html)
 - PDA打印一体机
 - SNBC（新北洋）
 
@@ -26,5 +26,5 @@ Y9nu9a
 4. 是否支持Android系统打印机免驱直连（Mopria Print Service）
 
 ## TODO
-- [ ] CPCL打印机支持图片打印，修改之前的打印方案为图片打印方案
-- [ ] 新WMS3.0系统打印模板是否支持图片接口，传递给Android端进行蓝牙打印，待确认@熊锦涛
+- [x] CPCL打印机支持图片打印，修改之前的打印方案为图片打印方案
+- [x] 新WMS3.0系统打印模板支持图片接口，传递给Android端/Web网页端/客户端进行蓝牙打印
