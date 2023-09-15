@@ -11,6 +11,7 @@ Y9nu9a
 - 富士通LPK130(https://detail.zol.com.cn/label_printer/index1164305.shtml)
 - 厦门汉印iMOVE-3pro, CPCL(https://cn.idprt.com/Products/iMOVE_3pro.html)
 - PDA打印一体机
+- HIKVISION_PDA打印一体机
 - SNBC（新北洋）
 
 ## 打印机适配项目记录
