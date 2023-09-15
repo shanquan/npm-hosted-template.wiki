@@ -14,7 +14,12 @@ Y9nu9a
 - HIKVISION_PDA打印一体机
 - SNBC（新北洋）
 
-## 打印机适配项目记录
+## 打印机适配记录
+| 打印机型号 | 项目 | 项目源码仓库及分支 | 上线工厂 |
+| ------ | ------ | ------ | ------ |
+| 富士通LPK130 | 原材料WMS，WMS3 | D9OneFacMes/wms,appdev/app/wms3pda |   |
+| SNBC（新北洋） | 原材料WMS |  |   |
+
 - `D9OneFacWMS`项目包含LPK130和PDA打印一体机的集成，后面已全部迁移至`D9OneFacMes/wms`模块（wms web）源码中，D9OneFacWMS项目不再维护；
 - `D9TwoFacWMS`项目包含LPK130和CPCL；
 
