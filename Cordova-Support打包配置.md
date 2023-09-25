@@ -18,7 +18,7 @@ Path:
 
 1. .\abuwms: abuwms,gbwms,wipwms(ionic PDA，Android 11的PDA存在返回慢的问题，需替换为ionic-v1base-android项目打包)
 2. .\tvBuild: 看板（默认横屏）
-3. .\TVtemplates: 看板(支持应用内升级)
+3. .\TVtemplates: 看板(支持应用内升级，禁用键盘)
 4. .\ionic-v1base-android: flamesPda、emsPda(vue PDA)
 
 ### Cordova Support
