@@ -1,4 +1,10 @@
        以下为Android本地日志文件创建，在PDA文件管理根目录下创建一个txt文件，记录当天接口调用情况，说明调用时间，调用IP，传参以及返回，同时注意每次启动都进行定期清理，只保留近三天的日志即可
+
+
+
+
+
+
   //先创建当天的文件
                 SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");// HH:mm:ss
                 //获取当前时间
