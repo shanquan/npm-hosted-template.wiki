@@ -21,6 +21,8 @@ Y9nu9a
 
 - `D9OneFacWMS`项目包含LPK130和PDA打印一体机的集成，后面已全部迁移至`D9OneFacMes/wms`模块（wms web）源码中，D9OneFacWMS项目不再维护；
 - `D9TwoFacWMS`项目包含LPK130和CPCL；
+- `wms-web-app`项目包含LPK130和山东新北洋；
+
 
 [vmi wms，已弃用](http://10.12.5.188:10023/appdev/ionic-v1base-android/tree/vmi-wms)项目使用SNBC，此型号不推荐；
 
