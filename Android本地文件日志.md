@@ -1,4 +1,4 @@
- ##Android本地日志代码
+ ##Android本地日志代码，定期清理，记录IP，传参，接口返回
 
           SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");// HH:mm:ss
                 //获取当前时间
