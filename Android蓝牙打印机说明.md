@@ -24,6 +24,8 @@ Y9nu9a
 - `D9OneFacWMS`项目包含LPK130和PDA打印一体机的集成，后面已全部迁移至`D9OneFacMes/wms`模块（wms web）源码中，D9OneFacWMS项目不再维护；
 - `D9TwoFacWMS`项目包含LPK130和CPCL；
 - `wms-web-app`项目包含LPK130和山东新北洋；
+- `WMS3`项目包含LPK130和XXX；
+
 
 
 [vmi wms，已弃用](http://10.12.5.188:10023/appdev/ionic-v1base-android/tree/vmi-wms)项目使用SNBC，此型号不推荐；
@@ -33,6 +35,7 @@ Y9nu9a
 2. 是否支持传输标签图片打印，图片打印响应速度是否满足要求？
 3. 是否支持脚本文本设计标签并打印
 4. 是否支持Android系统打印机免驱直连（Mopria Print Service）
+5. 是否能提供相关打印机技术文档或者打印源码
 
 ## TODO
 - [x] LPK130打印机打印图片标签，每张6~7s存在性能问题，不适合WMS3Pda的打印方案
