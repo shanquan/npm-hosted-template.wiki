@@ -17,6 +17,8 @@ Y9nu9a
 | 打印机型号 | 项目 | PDA源码仓库及分支 | 上线工厂 |
 | ------ | ------ | ------ | ------ |
 | 富士通LPK130 | 原材料WMS，WMS3 | D9OneFacMes/wms,appdev/app/wms3pda |   |
+| SNBC（新北洋） | 原材料WMS |  git clone ssh://git@10.12.5.188:10022/appdev/app/wms-web-app|   |    
+| PDA蓝牙打印体积 | 原材料WMS |  git clone ssh://git@10.12.5.188:10022/appdev/app/wms-web-app|   |  
 | SNBC（新北洋） | 原材料WMS |  git clone ssh://git@10.12.5.188:10022/appdev/app/wms-web-app|   |
 
 - `D9OneFacWMS`项目包含LPK130和PDA打印一体机的集成，后面已全部迁移至`D9OneFacMes/wms`模块（wms web）源码中，D9OneFacWMS项目不再维护；
