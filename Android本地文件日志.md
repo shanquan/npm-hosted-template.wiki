@@ -1,20 +1,19 @@
-       以下为Android本地日志文件创建，在PDA文件管理根目录下创建一个txt文件，
+ ##Android本地日志说明   
+Android本地日志文件创建，在PDA文件管理根目录下创建一个txt文件，
 记录当天接口调用情况，说明调用时间，调用IP，传参以及返回，
 同时注意每次启动都进行定期清理，只保留近三天的日志即可
 
 
-
-  //先创建当天的文件
-                SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");// HH:mm:ss
-                //获取当前时间
-                Date date = new Date(System.currentTimeMillis());
-                String nowday = simpleDateFormat.format(date);
-                File file = new File("/storage/emulated/0/LogFile" + nowday.substring(0, 10) + ".txt");
-                RandomAccessFile raf = new RandomAccessFile(file, "rwd");
-                msg = nowday + "----" + msg + "\n";
-                raf.seek(file.length());
-                raf.write(msg.getBytes());
-                raf.write("\r\n".getBytes());
+ SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");// HH:mm:ss
+   //获取当前时间
+ Date date = new Date(System.currentTimeMillis());
+  String nowday = simpleDateFormat.format(date);
+  File file = new File("/storage/emulated/0/LogFile" + nowday.substring(0, 10) + ".txt");
+  RandomAccessFile raf = new RandomAccessFile(file, "rwd");
+  msg = nowday + "----" + msg + "\n";
+  raf.seek(file.length());
+  raf.write(msg.getBytes());
+  raf.write("\r\n".getBytes());
                 raf.close();
                 //只保留前三天的数据，其它删掉
                 File file2 = new File("/storage/emulated/0/");
