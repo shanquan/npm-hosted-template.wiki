@@ -6,7 +6,7 @@
 
 ### 测试环境上传与下载地址
 **Flames测试环境**：上Flames系统的工厂，MES及其他非WMS的APP默认上传到Flames的下载中心；
-- 下载：<http://10.12.5.188:20003/flames-web/download> (暂无)
+- 下载：<http://10.12.7.98:20003/flames-web/download>
 - 上传及下载：<http://10.12.5.188:20003/flames-web/DownloadCenterReport>
 
 **WMS3测试环境** : 上WMS3系统的工厂，WMS的APP（原材料、成品、半成品）上传到WMS3的下载中心；
