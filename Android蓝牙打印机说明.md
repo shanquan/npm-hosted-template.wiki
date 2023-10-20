@@ -12,7 +12,7 @@ Y9nu9a
 - 厦门汉印iMOVE-3pro, CPCL(https://cn.idprt.com/Products/iMOVE_3pro.html)
 - HIKVISION_PDA打印一体机(https://www.hikvision.com/cn/products/Mobile-product/Portable-and-Wearable-Device/Tri-Proof-Portable-Terminal/ds-mdt401/)
 - SNBC（新北洋）
-- XXX
+- 长潭 KSD-3200
 
 ## 打印机适配记录
 | 打印机型号 | 项目 | PDA源码仓库及分支 | 上线工厂 |
@@ -21,6 +21,7 @@ Y9nu9a
 | SNBC（新北洋） | 原材料WMS |  git clone ssh://git@10.12.5.188:10022/appdev/app/wms-web-app|   |    
 | PDA蓝牙打印一体 | 原材料WMS |  git clone ssh://git@10.12.5.188:10022/appdev/app/wms-web-app|   |  
 | CPCL |  |  |   |
+| 长潭 KSD-3200 | WMS3 | D9OneFacMes/wms,appdev/app/wms3pda |   |
 
 - `D9OneFacWMS`项目包含LPK130和PDA打印一体机的集成，后面已全部迁移至`D9OneFacMes/wms`模块（wms web）源码中，D9OneFacWMS项目不再维护；
 - `D9TwoFacWMS`项目包含LPK130和CPCL；
