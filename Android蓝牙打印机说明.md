@@ -19,7 +19,7 @@ Y9nu9a
 | ------ | ------ | ------ | ------ |
 | 富士通LPK130 | 原材料WMS，WMS3 | D9OneFacMes/wms,appdev/app/wms3pda |  九部三厂 |
 | SNBC（新北洋） | 原材料WMS |  git clone ssh://git@10.12.5.188:10022/appdev/app/wms-web-app|   |    
-| PDA蓝牙打印一体 | 原材料WMS |  git clone ssh://git@10.12.5.188:10022/appdev/app/wms-web-app| 待定  |  
+| PDA蓝牙打印一体 | 原材料WMS |  git clone ssh://git@10.12.5.188:10022/appdev/app/wms-web-app| 还没有实际应用  |  
 | CPCL |  |  |   |
 | 长潭 KSD-3200 | WMS3 | D9OneFacMes/wms,appdev/app/wms3pda |  ALPHA组装，ALPHA结构| 
 
