@@ -12,7 +12,7 @@ Y9nu9a
 - 厦门汉印iMOVE-3pro, CPCL(https://cn.idprt.com/Products/iMOVE_3pro.html)
 - HIKVISION_PDA打印一体机(https://www.hikvision.com/cn/products/Mobile-product/Portable-and-Wearable-Device/Tri-Proof-Portable-Terminal/ds-mdt401/)
 - SNBC（新北洋：https://www.snbc.cn/bxdyj）
-- 长潭 KSD-3200()
+- 长潭 KSD-3200(http://mroshop.byd.com/views/inmallapp/#/bydmall/productDetail?productCode=230811175650774233)
 
 ## 打印机适配记录
 | 打印机型号 | 项目 | PDA源码仓库及分支 | 上线工厂 |
