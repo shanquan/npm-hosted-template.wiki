@@ -21,7 +21,7 @@ Y9nu9a
 | SNBC（新北洋） | 原材料WMS |  git clone ssh://git@10.12.5.188:10022/appdev/app/wms-web-app|   |    
 | PDA蓝牙打印一体 | 原材料WMS |  git clone ssh://git@10.12.5.188:10022/appdev/app/wms-web-app| 还没有实际应用  |  
 | CPCL |  |  |   |
-| 长潭 KSD-3200 | WMS3 | D9OneFacMes/wms,appdev/app/wms3pda |  ALPHA组装，ALPHA结构| 
+| 长潭 KSD-3200 | WMS3 | D9OneFacMes/wms,appdev/app/wms3pda,appdev/app/wmswebapp |  ALPHA组装，ALPHA结构| 
 
 - `D9OneFacWMS`项目包含LPK130和PDA打印一体机的集成，后面已全部迁移至`D9OneFacMes/wms`模块（wms web）源码中，D9OneFacWMS项目不再维护；
 - `D9TwoFacWMS`项目包含LPK130和CPCL；
