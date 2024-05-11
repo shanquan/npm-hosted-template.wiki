@@ -1,4 +1,6 @@
-### 配置示例
+以下方式已弃用，推荐前端新的`routes`和`langs`自动加载方案，直接在`views`中根据模块和项目进行文件夹区分即可，参考[FLAMES前端routers优化与分支合并注意事项](http://10.12.5.188:10023/appdev/mes3/-/wikis/FLAMES前端routers优化与分支合并注意事项)
+
+### ~~配置示例~~
 
 vue.config.js
 ```javascript
