@@ -17,11 +17,11 @@ Y9nu9a
 ## 打印机适配记录
 | 打印机型号 | 项目 | PDA源码仓库及分支 | 上线工厂 | 第三方打印脚本设计软件 | 标签设计端
 | ------ | ------ | ------ | ------ | ------ | ------
-| 富士通LPK130 | 原材料WMS，WMS3 | D9OneFacMes/wms,appdev/app/wms3pda |  九部三厂 | LPK130SDK2.0 |
-| SNBC（新北洋） | 原材料WMS |  git clone ssh://git@10.12.5.188:10022/appdev/app/wms-web-app|   | SNBCSDKForBarcodePrinter |   
-| PDA蓝牙打印一体 | 原材料WMS |  git clone ssh://git@10.12.5.188:10022/appdev/app/wms-web-app| 还没有实际应用  |    无 | 无
-| CPCL | 无 | D9FiveFacWms | 暂无  | CPCL_SDK_V1.12 |
-| 长潭 KSD-3200 | WMS3 | D9OneFacMes/wms,appdev/app/wms3pda,appdev/app/wmswebapp |  ALPHA组装，ALPHA结构|  ctaiotCtpl1.0.0.jar|
+| 富士通LPK130 | 原材料WMS，WMS3 | D9OneFacMes/wms,appdev/app/wms3pda |  九部三厂 | LPK130SDK2.0 | Android
+| SNBC（新北洋） | 原材料WMS |  git clone ssh://git@10.12.5.188:10022/appdev/app/wms-web-app|   | SNBCSDKForBarcodePrinter | Android  
+| PDA蓝牙打印一体 | 原材料WMS |  git clone ssh://git@10.12.5.188:10022/appdev/app/wms-web-app| 还没有实际应用  |    无 | 无| 无
+| CPCL | 无 | D9FiveFacWms | 暂无  | CPCL_SDK_V1.12 |  Android
+| 长潭 KSD-3200 | WMS3 | D9OneFacMes/wms,appdev/app/wms3pda,appdev/app/wmswebapp |  ALPHA组装，ALPHA结构|  ctaiotCtpl1.0.0.jar| WMS3图片打印使用Java服务端，wmsweb标签使用Android
 
 - `D9OneFacWMS`项目包含LPK130和PDA打印一体机的集成，后面已全部迁移至`D9OneFacMes/wms`模块（wms web）源码中，D9OneFacWMS项目不再维护；
 - `D9TwoFacWMS`项目包含LPK130和CPCL；
