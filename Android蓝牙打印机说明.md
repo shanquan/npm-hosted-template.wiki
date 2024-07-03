@@ -15,7 +15,7 @@ Y9nu9a
 - 长潭 KSD-3200(http://mroshop.byd.com/views/inmallapp/#/bydmall/productDetail?productCode=230811175650774233)
 
 ## 打印机适配记录
-| 打印机型号 | 项目 | PDA源码仓库及分支 | 上线工厂 | 第三方打印脚本设计软件 | 标签设计端
+| 打印机型号 | 项目 | PDA源码仓库及分支 | 上线工厂 | 第三方打印脚本软件 | 标签设计端
 | ------ | ------ | ------ | ------ | ------ | ------
 | 富士通LPK130 | 原材料WMS，WMS3 | D9OneFacMes/wms,appdev/app/wms3pda |  九部三厂 | LPK130SDK2.0 | Android
 | SNBC（新北洋） | 原材料WMS |  git clone ssh://git@10.12.5.188:10022/appdev/app/wms-web-app|   | SNBCSDKForBarcodePrinter | Android  
