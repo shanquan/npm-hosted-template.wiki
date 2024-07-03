@@ -16,7 +16,7 @@ Y9nu9a
 
 ## 打印机适配记录
 | 打印机型号 | 项目 | PDA源码仓库及分支 | 上线工厂 | 测试
-| ------ | ------ | ------ | ------ |
+| ------ | ------ | ------ | ------ | ------
 | 富士通LPK130 | 原材料WMS，WMS3 | D9OneFacMes/wms,appdev/app/wms3pda |  九部三厂 |
 | SNBC（新北洋） | 原材料WMS |  git clone ssh://git@10.12.5.188:10022/appdev/app/wms-web-app|   |    
 | PDA蓝牙打印一体 | 原材料WMS |  git clone ssh://git@10.12.5.188:10022/appdev/app/wms-web-app| 还没有实际应用  |  
