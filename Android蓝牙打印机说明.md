@@ -26,8 +26,8 @@ Y9nu9a
 
 - `D9OneFacWMS`项目包含LPK130和PDA打印一体机的集成，后面已全部迁移至`D9OneFacMes/wms`模块（wms web）源码中，D9OneFacWMS项目不再维护；
 - `D9TwoFacWMS`项目包含LPK130和CPCL；
-- `wms-web-app`项目包含LPK130,长潭 KSD-3200和山东新北洋；
-- `WMS3`项目包含LPK130,长潭 KSD-3200和斑马 ZR668；
+- `wms-web-app`项目包含LPK130,长潭 KSD-3200,山东新北洋和斑马 ZR668；
+- `WMS3`项目包含LPK130和长潭 KSD-3200；
 
 
 
