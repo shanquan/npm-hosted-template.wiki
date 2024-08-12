@@ -13,7 +13,7 @@ Y9nu9a
 - HIKVISION_PDA打印一体机(https://www.hikvision.com/cn/products/Mobile-product/Portable-and-Wearable-Device/Tri-Proof-Portable-Terminal/ds-mdt401/)
 - SNBC（新北洋：https://www.snbc.cn/bxdyj）
 - 长潭 KSD-3200(http://mroshop.byd.com/views/inmallapp/#/bydmall/productDetail?productCode=230811175650774233)
-
+- 斑马 ZR668(http://mroshop.byd.com/views/inmallapp/#/bydmall/productDetail?productCode=221221170030854363)
 ## 打印机适配记录
 | 打印机型号 | 项目 | PDA源码仓库及分支 | 上线工厂 | 第三方打印脚本软件 | 标签设计端
 | ------ | ------ | ------ | ------ | ------ | ------
