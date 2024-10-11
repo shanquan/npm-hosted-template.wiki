@@ -11,7 +11,7 @@
 - 中山：<http://10.71.190.70:20003/flames-web/download>
 
 **Flames正式环境**：
-- 越南：<http://10.40.248.100/flames-web/download> , 接口报404,用户模块未发布；
+- 越南：<http://10.40.248.100/flames-web/download> ；
 
 **WMS3测试环境** : 上WMS3系统的工厂，WMS的APP（原材料、成品、半成品）上传到WMS3的下载中心；
 - 下载：<http://10.12.5.188:20016/wms-web/download>
