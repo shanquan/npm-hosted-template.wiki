@@ -61,7 +61,18 @@ abuwms打包项目使用的是cordova-android 5.1.1版本，前几天在最新�
 ### APP仅支持SPA模式
 注意：移动端协议`file:///`仅支持SPA模式开发，假如执行类似`this.$router.go(0)`或`window.location.href=...`会报`Application Error`的错误
 
-### 阿里云镜像报“”错误
+### Maven国内镜像问题
+默认国内使用阿里云镜像`build.gradle`：
+```.gradle
+repositories {
+        maven{ url 'https://maven.aliyun.com/repository/google'}
+        maven { url 'https://maven.aliyun.com/repository/public/' }
+        maven{ url 'https://maven.aliyun.com/repository/gradle-plugin'}
+}
+```
+
+如阿里云镜像报“sun.security.validator.validatorexception: pkix path building failed: sun.security.provider.certpath.suncertpathbuilderexception: unable to find valid certification path to requested target”错误
+
 分别检查并修改android\app\cordovaLib下`build.gradle`文件的`repositories`:
 ```.gradle
 repositories {
