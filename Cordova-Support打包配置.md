@@ -76,9 +76,10 @@ repositories {
 分别检查并修改android\app\cordovaLib下`build.gradle`文件的`repositories`:
 ```.gradle
 repositories {
+        mavenCentral()
+        maven { url 'https://plugins.gradle.org/m2/'}
         maven { url 'https://mirrors.cloud.tencent.com/gradle/' }
         maven { url 'https://mirrors.cloud.tencent.com/nexus/repository/maven-public/' }
-        maven { url 'https://plugins.gradle.org/m2/'}
         maven { url 'https://mirrors.tuna.tsinghua.edu.cn/maven/' }
         maven { url 'https://repo.huaweicloud.com/repository/maven/' }
 }
