@@ -60,3 +60,15 @@ abuwms打包项目使用的是cordova-android 5.1.1版本，前几天在最新�
 
 ### APP仅支持SPA模式
 注意：移动端协议`file:///`仅支持SPA模式开发，假如执行类似`this.$router.go(0)`或`window.location.href=...`会报`Application Error`的错误
+
+### 阿里云镜像报“”错误
+分别检查并修改android\app\cordovaLib下`build.gradle`文件的`repositories`:
+```.gradle
+repositories {
+        maven { url 'https://mirrors.cloud.tencent.com/gradle/' }
+        maven { url 'https://mirrors.cloud.tencent.com/nexus/repository/maven-public/' }
+        maven { url 'https://plugins.gradle.org/m2/'}
+        maven { url 'https://mirrors.tuna.tsinghua.edu.cn/maven/' }
+        maven { url 'https://repo.huaweicloud.com/repository/maven/' }
+}
+```
