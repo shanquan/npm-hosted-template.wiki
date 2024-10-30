@@ -169,6 +169,22 @@ const axiosIns = axios.create({
 axiosIns.post().then()
 ```
 
+MES2.0接口响应头已添加`access-control-allow-origin:*`，浏览器调用仍报`CORS`错误：`Request header field baseurl is not allowed by Access-Control-Allow-Headers in preflight response`，需要删除特殊请求头
+```js
+import axios from 'axios'
+// 创建实例并删除flames请求头
+const axiosIns = axios.create({
+  transformRequest: [function (data, headers) {
+    // 对发送的 data 进行任意转换处理
+    delete headers.common.token;
+    delete headers.common.sysCode;
+    delete headers.common.projectId;
+    delete headers.common.baseUrl;
+    return data;
+  }],
+})
+```
+
 ### Frontend Mock Dev
 
 **前端开发人员可参考`views/report/uphHoursReport.vue`中的`getMockFile`函数使用模拟接口数据调试**
