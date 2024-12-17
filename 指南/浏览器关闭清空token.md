@@ -1,3 +1,5 @@
+如果不考虑兼容旧方案，将`token`写入的存储方案从`LocalStorage`改为`sessionStorage`即可，类似OA方案；
+
 前提：默认当前页打开菜单链接
 
 代码：`src/App.vue`文件添加`onbeforeunload`：
