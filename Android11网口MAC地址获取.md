@@ -1,3 +1,7 @@
+### 2024/12/17 Android13获取MAC地址异常
+Android 13中Google 引入了新的隐私保护措施，限制了对mac地址的获取，强行读取也只能获取到固定的02:00:00:00:00:00。
+使用Android ID代替mac地址作为设备的唯一标识符：Android ID为16个16位整数，截取前12个并加入分号以模拟mac地址。
+
 按钮1代码：
 ```java
             byte[] wlan0 = null;
