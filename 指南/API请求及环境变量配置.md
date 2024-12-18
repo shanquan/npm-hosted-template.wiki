@@ -1,7 +1,7 @@
 ### 环境变量配置
 前端环境变量包括多种，部分同时需要代码和`vue.config.js`中使用的变量以`VUE_APP_`开头配置，前端模板项目`template`新增本地环境变量配置文件，参考配置示例：[.env.xy](http://10.12.5.188:10023/appdev/npm-hosted/template/blob/template/.env.xy)
 
-`vue.config.js`默认使用`.env`文件的环境变量配置，本地环境使用`.env.local`，新增环境`xy`使用`.env.xy`配置，指定环境命令：`npm run serve --mode xy`或`npm run build --mode xy`(`package.json`中的`serve`及`build`命令也需要添加`--mode`支持)
+`vue.config.js`默认使用`.env`文件的环境变量配置，本地环境使用`.env.local`，新增环境`xy`使用`.env.xy`配置，指定环境命令：`npm run serve -- --mode xy`或`npm run build -- --mode xy`
 
 代理配置也可以在`.env`文件中配置，以下本地服务联调配置建议参考`template`模板项目的方式更新
 
