@@ -149,7 +149,7 @@ template项目通过`zxing`包实现相机条码扫码识别功能，cordova项�
 如何在cordova项目中添加android native开发页面？请参考示例项目：[Hybrid](http://10.6.78.246:8080/svn/repo1/hybridPda)
 
 
-### PDA JS开发中焦点移动问题
+### ~~【已关闭】PDA JS开发中焦点移动问题~~ 可使用`v-scan`指令通过`inputmode`设置实现禁用键盘
 PDA设备的输入以扫描为主，要求输入框扫描后焦点下移时均不需要弹出软键盘，Android开发的焦点切换通过设置`EditText`的`imeOptions`属性实现焦点下移，而且代码里使用`EditText.requestFocus()`进行焦点移动也不会触发软键盘弹起，只在触摸点击按钮时触发软键盘弹起，完美适合PDA扫描开发。
 
 但是`webview`的`input.focus`实现不同，浏览器里通过Tab键实现焦点下移，而`webview js`的`focus()`执行时总会自动弹起软键盘（除了`autofocus`不会）。
