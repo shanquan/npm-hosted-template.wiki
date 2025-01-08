@@ -37,5 +37,6 @@ Vue.directive('scan', {
 **注意：1、输入框自动聚焦请使用focus()而非select()以防v-scan指令不生效**
 
 **~~2、带有filterable属性的el-select组件(示例：`WMS3.0`出库管理-特殊发料`/wmsSpecialNeedSendMaterials`)，因组件自身会改变readonly属性导致v-scan指令失效，需要通过`this.$root.closeKeyboard();`手动关闭虚拟键盘，并且只在运行打包好的apk时生效~~**
+
 **2、将readonly属性改为inputmode后el-select和el-input组件均可支持指令，无需进行手动关闭**
 
