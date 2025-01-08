@@ -28,17 +28,17 @@
 - [vue-cli升级vite](vue-cli升级vite)
 
 #### 移动端
-- [Android PDA运行环境要求](Android PDA运行环境要求)
-- [PDA紧急打包与异常处理](http://10.12.5.188:10023/appdev/flames-pda/issues/1)
+- [**Android PDA设计要求及运行环境要求**](Android PDA设计要求及运行环境要求)
 - [**APP上传与下载地址**](APP上传与下载地址)
+- [**Web PDA扫描禁用键盘弹出**](Web%20PDA扫描禁用键盘弹出)
 - [Cordova Support打包配置](Cordova Support打包配置)
 - [Android PDA开发说明](PDA开发说明)
 - [Android蓝牙打印机说明](Android蓝牙打印机说明)
+- [PDA紧急打包与异常处理](http://10.12.5.188:10023/appdev/flames-pda/issues/1)
 - [如何在cordova项目中添加android-native开发页面](http://10.12.5.188:10023/appdev/ionic-v1base-android/tree/vue-cordova#如何在cordova项目中添加android-native开发页面)
 - [vConsole日志](http://10.12.5.188:10023/appdev/interview/issues/10)
 - [**Android模拟器查看adb日志**](日志调试)
 - [Android本地文件日志](Android本地文件日志)
-- [**Web PDA扫描禁用键盘弹出**](Web%20PDA扫描禁用键盘弹出)
 - [扫码功能开发@todo](扫码功能开发)
 - [兼容性处理](兼容性处理)
 
