@@ -33,6 +33,49 @@ Vue.directive('scan', {
 ```html
 <el-input ref="pickingNum" v-scan></el-input>
 ```
+有些项目PDA使用angularJS进行开发，下面是对应的指令源码：
+```js
+angular.module('mes.controllers', [])
+.controller(......)
+......
+.directive('ngscan', function() { // 解决PDA扫描键盘弹出问题
+        return {
+            restrict: 'A',
+            restrict: 'A', // 只匹配属性名称
+            priority: 1, // 优先级为 1
+            terminal: false, // 不停止运行其他优先级更低的 Directive
+            replace: false, // 不替换应用了 Directive 的元素
+            scope: false, // 使用父级作用域
+            link: function(scope, element, attrs) {
+                var isClick = false; // 预防手动点击的时候click事件比focus事件先触发
+                element.on('focus', function(event) {
+                    if(isClick) {
+                        isClick = false;
+                        return;
+                    }
+                    let ipt = event.target;
+                    ipt.setAttribute('v-scan','')
+                    ipt.setAttribute('inputmode','none')
+                    setTimeout(()=>{
+                        ipt.removeAttribute('inputmode');
+                    }, 200)
+                });
+                element.on('click', function(event) {
+                    isClick = true;
+                    event.target.removeAttribute('inputmode')
+                })
+                // 当作用域被销毁时，移除事件监听器
+                scope.$on('$destroy', function() {
+                    element.off('focus');
+                });
+            }
+        }
+    })
+```
+代码示例：
+```html
+<input ngscan type="text" id="{{item.id}}" ng-model="data[item.model]" ng-keypress="onKeyPress(event)">
+```
 **注意：**
 **1、输入框自动聚焦请使用focus()而非select()以防v-scan指令不生效**
 
