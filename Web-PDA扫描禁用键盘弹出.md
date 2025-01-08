@@ -59,4 +59,6 @@ Vue.directive('scan', {
       })
 ```
 
+3、[历史研究过程(无结果)](http://10.12.5.188:10023/appdev/mes3/-/wikis/PDA开发说明#已关闭pda-js开发中焦点移动问题-可使用v-scan指令通过inputmode设置实现禁用键盘)
+
 
