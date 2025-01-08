@@ -12,7 +12,7 @@ stopKeyborad () {
 ```
 参考链接：[移动端如何在前端阻止input框获得焦点时手机键盘的弹出](https://blog.csdn.net/DACBE/article/details/89343053)
 
-2、实现：
+**2、实现：**
 
 阻止pda进入页面时输入框自动聚焦导致虚拟键盘自动弹出，使用`v-scan`，指令源码：
 ```html
