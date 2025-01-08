@@ -1,16 +1,10 @@
 1、思路：
 
-在输入框获得焦点触发focus事件时，给它加上readonly属性，输入框变为只读，虚拟键盘不弹出，短暂延时后移除readonly属性，此时光标还停留在输入框中，可以继续接收通过扫码读取的数据。
-```html
-<input @focus="stopKeyboard"></input>
-stopKeyborad () {
-  this.$refs.scanTextbox.setAttribute('readonly', 'readonly');
-  setTimeout(() => {
-    this.$refs.scanTextbox.removeAttribute('readonly');
-  }, 200);
-}
-```
-参考链接：[移动端如何在前端阻止input框获得焦点时手机键盘的弹出](https://blog.csdn.net/DACBE/article/details/89343053)
+在输入框获得焦点触发focus事件时，给它加上`inputmode`属性`none`，输入框变为只读，虚拟键盘不弹出，此时光标还停留在输入框中，可以继续接收通过扫码读取的数据。
+
+如果用户想要手动使用虚拟键盘输入，点击输入框会先触发`focus`再触发`click`事件，在click事件中移除inputmode属性，此时虚拟键盘正常弹出。
+
+参考链接：[inputmode](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Global_attributes/inputmode)
 
 **2、实现：**
 
@@ -47,7 +41,10 @@ Vue.directive('scan', {
 **2、将readonly属性改为inputmode后el-select和el-input组件均可支持指令，无需进行手动关闭**
 
 如遇浏览器版本较低，`inputmode`无效不支持的情况，优先升级安装`Chrome`浏览器，如无法升级，可以使用`readonly`版本`v-scan`指令：
+
 ```js
+//在输入框获得焦点触发focus事件时，给它加上readonly属性，输入框变为只读，虚拟键盘不弹出。
+//短暂延时后移除readonly属性，此时光标还停留在输入框中，可以继续接收通过扫码读取的数据。
 Vue.directive('scan', {
         inserted (el) {
           const ipt = el.querySelector('input')
@@ -64,6 +61,17 @@ Vue.directive('scan', {
         }
       })
 ```
+
+```html
+<input @focus="stopKeyboard"></input>
+stopKeyborad () {
+  this.$refs.scanTextbox.setAttribute('readonly', 'readonly');
+  setTimeout(() => {
+    this.$refs.scanTextbox.removeAttribute('readonly');
+  }, 200);
+}
+```
+参考链接：[移动端如何在前端阻止input框获得焦点时手机键盘的弹出](https://blog.csdn.net/DACBE/article/details/89343053)
 
 3、[历史研究过程(无结果)](http://10.12.5.188:10023/appdev/mes3/-/wikis/PDA开发说明#已关闭pda-js开发中焦点移动问题-可使用v-scan指令通过inputmode设置实现禁用键盘)
 
