@@ -15,7 +15,7 @@ stopKeyborad () {
 **2、实现：**
 
 阻止pda进入页面时输入框自动聚焦导致虚拟键盘自动弹出，使用`v-scan`，指令源码：
-```html
+```js
 /**
        * 扫描输入，禁用键盘inputmode(指令实现)
        * @usage: <el-input v-scan />
