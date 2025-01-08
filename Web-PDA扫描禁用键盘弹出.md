@@ -24,8 +24,7 @@ Vue.directive('scan', {
       ipt.setAttribute('inputmode','none')
     })
     ipt.addEventListener('click',()=>{
-      if(ipt.hasAttribute('v-scan'))
-        ipt.removeAttribute('inputmode')
+      ipt.removeAttribute('inputmode')
     })
   }
 })
@@ -34,9 +33,30 @@ Vue.directive('scan', {
 ```html
 <el-input ref="pickingNum" v-scan></el-input>
 ```
-**注意：1、输入框自动聚焦请使用focus()而非select()以防v-scan指令不生效**
+**注意：**
+**1、输入框自动聚焦请使用focus()而非select()以防v-scan指令不生效**
 
 **~~2、带有filterable属性的el-select组件(示例：`WMS3.0`出库管理-特殊发料`/wmsSpecialNeedSendMaterials`)，因组件自身会改变readonly属性导致v-scan指令失效，需要通过`this.$root.closeKeyboard();`手动关闭虚拟键盘，并且只在运行打包好的apk时生效~~**
 
 **2、将readonly属性改为inputmode后el-select和el-input组件均可支持指令，无需进行手动关闭**
+
+如遇浏览器版本较低，`inputmode`无效不支持的情况，优先升级安装`Chrome`浏览器，如无法升级，可以使用`readonly`版本`v-scan`指令：
+```js
+Vue.directive('scan', {
+        inserted (el) {
+          const ipt = el.querySelector('input')
+          ipt.setAttribute('v-scan','')
+          ipt.addEventListener('focus', () => {
+              ipt.setAttribute('readonly','readonly')
+              setTimeout(() => {
+                ipt.removeAttribute('readonly');
+              },200)
+          })
+          ipt.addEventListener('click',()=>{
+            ipt.removeAttribute('readonly')
+          })
+        }
+      })
+```
+
 
