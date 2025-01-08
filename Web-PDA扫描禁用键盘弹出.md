@@ -10,6 +10,8 @@ stopKeyborad () {
   }, 200);
 }
 ```
+参考链接：[移动端如何在前端阻止input框获得焦点时手机键盘的弹出](https://blog.csdn.net/DACBE/article/details/89343053)
+
 2、实现：
 
 阻止pda进入页面时输入框自动聚焦导致虚拟键盘自动弹出，使用`v-scan`，指令源码：
@@ -17,17 +19,13 @@ stopKeyborad () {
 Vue.directive('scan', {
   inserted (el) {
     const ipt = el.querySelector('input')
+    ipt.setAttribute('v-scan','')
     ipt.addEventListener('focus', () => {
-      ipt.setAttribute('readonly','readonly')
-      ipt.setAttribute('v-scan','')
-      setTimeout(() => {
-        ipt.removeAttribute('readonly');
-        ipt.removeAttribute('v-scan')
-      },200)
+      ipt.setAttribute('inputmode','none')
     })
     ipt.addEventListener('click',()=>{
-      if(ipt.hasAttribute('v-scan')&&!el.classList.contains('el-select'))
-      ipt.removeAttribute('readonly')
+      if(ipt.hasAttribute('v-scan'))
+        ipt.removeAttribute('inputmode')
     })
   }
 })
@@ -38,6 +36,6 @@ Vue.directive('scan', {
 ```
 **注意：1、输入框自动聚焦请使用focus()而非select()以防v-scan指令不生效**
 
-**2、带有filterable属性的el-select组件(示例：`WMS3.0`出库管理-特殊发料`/wmsSpecialNeedSendMaterials`)，因组件自身会改变readonly属性导致v-scan指令失效，需要通过`this.$root.closeKeyboard();`手动关闭虚拟键盘，并且只在运行打包好的apk时生效**
+**~~2、带有filterable属性的el-select组件(示例：`WMS3.0`出库管理-特殊发料`/wmsSpecialNeedSendMaterials`)，因组件自身会改变readonly属性导致v-scan指令失效，需要通过`this.$root.closeKeyboard();`手动关闭虚拟键盘，并且只在运行打包好的apk时生效~~**
+**2、将readonly属性改为inputmode后el-select和el-input组件均可支持指令，无需进行手动关闭**
 
-参考链接：[移动端如何在前端阻止input框获得焦点时手机键盘的弹出](https://blog.csdn.net/DACBE/article/details/89343053)
