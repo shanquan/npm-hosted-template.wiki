@@ -28,7 +28,7 @@
 - [vue-cli升级vite](vue-cli升级vite)
 
 #### 移动端
-- [**Android PDA设计要求及运行环境要求**](Android%20PDA设计要求及运行环境要求)
+- [**Android PDA设计及运行环境要求**](Android%20PDA设计及运行环境要求)
 - [**APP上传与下载地址**](APP上传与下载地址)
 - [**Web PDA扫描禁用键盘弹出**](Web%20PDA扫描禁用键盘弹出)
 - [Cordova Support打包配置](Cordova Support打包配置)
