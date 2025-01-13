@@ -33,3 +33,13 @@
 5. WIP WMS
 
 如以上APP列表中存在任何一个测试不通过，请提供相关信息给PDA开发人员进一步验证设备兼容性。
+
+## Web应用快捷方式
+PC端`chrome112+`：
+
+![pc](http://10.12.5.188:10023/appdev/interview/uploads/0e211a332374726ab2b7af341150d6ad/pc.jpg)
+
+PDA端`chrome81+`: 支持`http`地址
+
+![mobile1](http://10.12.5.188:10023/appdev/interview/uploads/3808d4ea4b06e9d5d43b35f893b49592/mobile1.jpg)
+![mobile2](http://10.12.5.188:10023/appdev/interview/uploads/e4613ecff9f013a62791d872680c3425/mobile2.jpg)
