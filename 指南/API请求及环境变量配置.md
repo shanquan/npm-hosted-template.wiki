@@ -80,6 +80,59 @@ this.$http.axios.post(`${this.$http.mes_url}mesTraceabilityReport/exportNew`,for
           URL.revokeObjectURL($a.href);
       })
 ```
+
+设置`responseType: 'blob'`后的响应默认是`blob`格式，如果接口报错返回的`json`数据也会以`blob`格式返回导致无法捕获报错信息，需要在响应拦截器中将`blob`转换为`json`格式后再读取报错信息展示，代码参考如下：[ref commit](http://10.12.5.188:10023/appdev/npm-hosted/template/commit/cb7add339a9c35402ed2df09dab9f0662aa77684)
+```js
+// src/api.js
+// ...
+axios.interceptors.response.use(function(response) {
+// ...
+if (response.request.responseType == 'blob' && response.headers['content-type'].indexOf('application/json') > -1) {
+                const reader = new FileReader();
+                reader.readAsText(response.data, 'utf-8');
+                reader.onload = function() {
+                    try {
+                        response.data = JSON.parse(reader.result);
+                    } catch (e) {
+                        response.data.CODE = -2;
+                        response.data.MESSAGE = "json解析错误：" + e.toString();
+                    }
+                    execErr();
+                }
+                return Promise.reject(response.data);
+            } else {
+                execErr();
+                return Promise.reject(response.data);
+            }
+//...
+},function(error) {
+// 控制台打印error
+// console.info([error]) 
+// ...
+if (error.response) {
+            code = error.response.status;
+            // 处理解析blob请求报错json
+            if(error.response.request.responseType == 'blob'){
+                const reader = new FileReader();
+                reader.readAsText(error.response.data, 'utf-8');
+                reader.onload = function() {
+                    try {
+                        error.response.data = JSON.parse(reader.result);
+                    } catch (e) {
+                        error.response.data.CODE = -2;
+                        error.response.data.MESSAGE = "json解析错误：" + e.toString();
+                    }
+                    if (Api.showError&&error.config.headers.showError!==false)
+                        showErrMsg(`${method}:${code}`, code == 0 ? i18n.t('L00035') : error.response.data.message||error.message)
+                    Api.showError = true;
+                }
+                return Promise.reject(error.response.data);
+            }
+        }
+// ...
+})
+```
+
 ### 接口配置
 `showError`用于配置接口异常是否执行统一拦截器报错，默认`true`。如某个接口不需要执行统一拦截器，配置为`false`;
 
